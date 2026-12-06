@@ -28,7 +28,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "node scripts/sitemap.mjs && vite build",
     "preview": "vite preview"
   }
 }

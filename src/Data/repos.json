@@ -1,0 +1,482 @@
+{
+ "updated": "2026-12-06",
+ "items": [
+  {
+   "name": "Cosign",
+   "desc": "Building a professional reputation network: profiles and endorsements, company pages, jobs, feeds, messaging, and curated network maps.",
+   "type": "products",
+   "url": "https://cosign.co/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "MTS",
+   "desc": "The public web app and backend for MTS, a livestreamed news and talk show on X.",
+   "type": "products",
+   "url": "https://www.mts.now/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "877UNMPLYD",
+   "desc": "Site and data platform for a live call-in show about unemployment.",
+   "type": "data",
+   "url": "https://877unmplyd.com",
+   "created": "2026-08-12",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Uncertainty Labs",
+   "desc": "Bayesian state-space models that estimate what prices are actually worth under uncertainty, using microstructure â€” volume, spread, orderbook depth â€” to quantify observation noise.",
+   "type": "markets",
+   "url": "https://uncertainty-labs.com/brief?code=RLLP378D",
+   "created": "2026-04-07",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "CONDITIONAL",
+   "desc": "An AI-native prediction market platform built on the thesis that information buyers, not bettors, should subsidize liquidity â€” and that prices must stay private, since public signals are worthless to sophisticated buyers.",
+   "type": "markets",
+   "url": "https://forecast.conditional-markets.com/viz?code=XDMLWHH3J",
+   "created": "2026-01-10",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "The Spread",
+   "desc": "A comprehensive prediction market news and analysis platform.",
+   "type": "markets",
+   "url": "https://thespread.news/",
+   "created": "2026-02-14",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Polygrapher",
+   "desc": "Newsletter automation tool built for Polymarket.",
+   "type": "markets",
+   "url": "/demos/polygrapher",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Indexr",
+   "desc": "Real-time searchable index of Polymarket markets and large trades.",
+   "type": "markets",
+   "url": "https://pmindexr.vercel.app/",
+   "created": "2026-01-04",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "SafeChoices",
+   "desc": "Research on whether 'safe' prediction market bets (90%+ probability) can beat Treasury rates.",
+   "type": "markets",
+   "url": "https://droov-safechoicessimulation.hf.space/",
+   "created": "2025-12-25",
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "RushTracker",
+   "desc": "A rush management system for Greek life organizations.",
+   "type": "products",
+   "url": "https://github.com/dhruv575/rushtracker-frontend",
+   "created": "2026-10-11",
+   "size": 13924,
+   "flagship": true
+  },
+  {
+   "name": "Inside the UFO Release",
+   "desc": "An MTS drop over war.gov's first UFO/UAP release: 161 declassified records from the FBI, NASA, and the Departments of War and State, geocoded onto an interactive globe and indexed for full-text search.",
+   "type": "data",
+   "url": "https://ufo.mts.now/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Search Every Exhibit",
+   "desc": "An MTS drop offering semantic search across all 199 trial-admitted exhibits in OpenAI v.",
+   "type": "data",
+   "url": "https://evidence.mts.now/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Inside the AI Grey Market",
+   "desc": "An MTS drop tracing 1,000 ex-employee shares through three layers of SPVs to 47 retail-accredited LPs at a 39 percent cumulative premium â€” nine self-paced steps ending at the announcement that voided every unauthorized secondary transfer.",
+   "type": "data",
+   "url": "https://drops.mts.now/secondaries/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "How the Smart Money Reads AI",
+   "desc": "An MTS drop built on every 13F-HR filing since mid-2023 from 45 curated funds, joined to Form 4 insider flow and adjusted-close prices, surfacing rotation and consensus calls quarter by quarter.",
+   "type": "data",
+   "url": "https://drops.mts.now/funds/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Why AI's Water Problem Is Overblown",
+   "desc": "An MTS drop auditing the viral \"500 mL per query\" figure, which conflated per-conversation with per-prompt on stale 2022 hardware.",
+   "type": "data",
+   "url": "https://drops.mts.now/water/",
+   "created": null,
+   "size": null,
+   "flagship": true
+  },
+  {
+   "name": "Stacks",
+   "desc": "A one-click Cloudflare Workers starter: React, Hono, D1, R2, auth",
+   "type": "products",
+   "url": "https://stacks.dhruv575.workers.dev",
+   "created": "2026-04-12",
+   "size": 62604,
+   "flagship": true
+  },
+  {
+   "name": "Bridge",
+   "desc": "An open-source workspace for Signal groups on web, desktop and iOS",
+   "type": "products",
+   "url": "https://bridge.rip",
+   "created": "2026-11-24",
+   "size": 3773,
+   "flagship": true
+  },
+  {
+   "name": "business.thedp.com",
+   "desc": "",
+   "type": "data",
+   "url": "https://businessthedpcom-dhruv575s-projects.vercel.app",
+   "created": "2024-04-26",
+   "size": 47286,
+   "flagship": false
+  },
+  {
+   "name": "comboparlays",
+   "desc": "",
+   "type": "markets",
+   "url": "https://comboparlays.vercel.app",
+   "created": "2025-12-16",
+   "size": 12,
+   "flagship": false
+  },
+  {
+   "name": "cursor-portfolio",
+   "desc": "",
+   "type": "products",
+   "url": "https://cursor-portfolio-rho.vercel.app",
+   "created": "2025-10-01",
+   "size": 28,
+   "flagship": false
+  },
+  {
+   "name": "drinkingames",
+   "desc": "",
+   "type": "play",
+   "url": "https://drinkingames.vercel.app",
+   "created": "2026-02-01",
+   "size": 278,
+   "flagship": false
+  },
+  {
+   "name": "droov",
+   "desc": "my personal portfolio/data blog for all my fun projects and stuff",
+   "type": "products",
+   "url": "https://droov-chi.vercel.app",
+   "created": "2024-07-05",
+   "size": 26239,
+   "flagship": false
+  },
+  {
+   "name": "electionFrontend",
+   "desc": "",
+   "type": "products",
+   "url": "https://election-frontend-ivory.vercel.app",
+   "created": "2026-01-24",
+   "size": 441,
+   "flagship": false
+  },
+  {
+   "name": "enflow",
+   "desc": "",
+   "type": "products",
+   "url": "https://enflow.vercel.app",
+   "created": "2025-04-24",
+   "size": 1303,
+   "flagship": false
+  },
+  {
+   "name": "Follow the $",
+   "desc": "Funding network of the AI catastrophic-risk world, 2022–2026",
+   "type": "data",
+   "url": "https://follow.droov.info",
+   "created": "2026-09-03",
+   "size": 359,
+   "flagship": true
+  },
+  {
+   "name": "fulfill",
+   "desc": "",
+   "type": "products",
+   "url": "https://fulfill-theta.vercel.app",
+   "created": "2025-04-17",
+   "size": 699,
+   "flagship": false
+  },
+  {
+   "name": "fulfill_backend",
+   "desc": "",
+   "type": "products",
+   "url": "https://fulfill-backend.vercel.app",
+   "created": "2025-04-17",
+   "size": 25,
+   "flagship": false
+  },
+  {
+   "name": "fullstackguide",
+   "desc": "",
+   "type": "products",
+   "url": "https://fullstackguide-six.vercel.app",
+   "created": "2025-04-19",
+   "size": 459,
+   "flagship": false
+  },
+  {
+   "name": "AI Futures",
+   "desc": "A research-based branching story game about the future of AI",
+   "type": "play",
+   "url": "https://futures.droov.info",
+   "created": "2026-10-12",
+   "size": 2989,
+   "flagship": true
+  },
+  {
+   "name": "Wharton GRC",
+   "desc": "Site for the Wharton GRC",
+   "type": "products",
+   "url": "https://grc-web.vercel.app",
+   "created": "2024-05-15",
+   "size": 131685,
+   "flagship": true
+  },
+  {
+   "name": "guide",
+   "desc": "",
+   "type": "products",
+   "url": "https://guide-woad.vercel.app",
+   "created": "2026-04-12",
+   "size": 88,
+   "flagship": false
+  },
+  {
+   "name": "handl",
+   "desc": "Highs And Lows",
+   "type": "products",
+   "url": "https://handl-inky.vercel.app",
+   "created": "2025-04-19",
+   "size": 310,
+   "flagship": false
+  },
+  {
+   "name": "handl-backend",
+   "desc": "",
+   "type": "products",
+   "url": "https://handl-backend.vercel.app",
+   "created": "2025-04-19",
+   "size": 66,
+   "flagship": false
+  },
+  {
+   "name": "kws_dataset",
+   "desc": "",
+   "type": "data",
+   "url": "https://kws-eta.vercel.app",
+   "created": "2024-11-06",
+   "size": 5916,
+   "flagship": false
+  },
+  {
+   "name": "Margin",
+   "desc": "An explainer on how margin works",
+   "type": "data",
+   "url": "https://margin-khaki.vercel.app",
+   "created": "2026-08-25",
+   "size": 31,
+   "flagship": true
+  },
+  {
+   "name": "Mitosis Compass",
+   "desc": "Methods brief for a genomics hackathon",
+   "type": "data",
+   "url": "https://mitosis-compass.droov.info",
+   "created": "2026-08-28",
+   "size": 54,
+   "flagship": true
+  },
+  {
+   "name": "opennionated",
+   "desc": "",
+   "type": "products",
+   "url": "https://opennionated.vercel.app",
+   "created": "2025-03-21",
+   "size": 299,
+   "flagship": false
+  },
+  {
+   "name": "oWALNUTS",
+   "desc": "The WALNUTS sampler (JMLR 2026), in Rust",
+   "type": "markets",
+   "url": "https://owalnuts-demo.vercel.app",
+   "created": "2026-08-28",
+   "size": 1641736,
+   "flagship": true
+  },
+  {
+   "name": "pennbti",
+   "desc": "Pennbti",
+   "type": "products",
+   "url": "https://pennbti.vercel.app",
+   "created": "2025-02-25",
+   "size": 3913,
+   "flagship": false
+  },
+  {
+   "name": "pennbti-backend",
+   "desc": "Backend for pennbti. Super secret.",
+   "type": "products",
+   "url": "https://pennbti-backend.vercel.app",
+   "created": "2025-02-25",
+   "size": 3419,
+   "flagship": false
+  },
+  {
+   "name": "Poker for 2",
+   "desc": "Heads-up poker in the browser",
+   "type": "play",
+   "url": "https://pokerfor2-webui.vercel.app",
+   "created": "2026-03-22",
+   "size": 101,
+   "flagship": true
+  },
+  {
+   "name": "polymarket-tools",
+   "desc": "",
+   "type": "markets",
+   "url": "https://polymarket-tools.vercel.app",
+   "created": "2025-11-07",
+   "size": 276,
+   "flagship": false
+  },
+  {
+   "name": "prdproducerbackend",
+   "desc": "",
+   "type": "products",
+   "url": "https://prdproducerbackend.vercel.app",
+   "created": "2025-04-30",
+   "size": 22,
+   "flagship": false
+  },
+  {
+   "name": "prducer",
+   "desc": "",
+   "type": "products",
+   "url": "https://prducer.vercel.app",
+   "created": "2025-04-30",
+   "size": 330,
+   "flagship": false
+  },
+  {
+   "name": "prosal",
+   "desc": "Template to make a website to ask someone on a date??",
+   "type": "play",
+   "url": "https://prosal.vercel.app",
+   "created": "2024-05-25",
+   "size": 320,
+   "flagship": false
+  },
+  {
+   "name": "rushtracker-backend",
+   "desc": "Backend for my Rush Management system.",
+   "type": "products",
+   "url": "https://rushtracker-backend.vercel.app",
+   "created": "2025-01-17",
+   "size": 87,
+   "flagship": false
+  },
+  {
+   "name": "rushtracker-frontend",
+   "desc": "Frontend for my rush management system.",
+   "type": "products",
+   "url": "https://rushtracker-frontend.vercel.app",
+   "created": "2025-01-17",
+   "size": 594,
+   "flagship": false
+  },
+  {
+   "name": "sorting_hat",
+   "desc": "Sorting Hat for the Signal Society Lins",
+   "type": "play",
+   "url": "https://signal-sorting-hat.vercel.app",
+   "created": "2025-03-25",
+   "size": 430,
+   "flagship": false
+  },
+  {
+   "name": "squirrels-frontend",
+   "desc": "",
+   "type": "products",
+   "url": "https://squirrels-frontend-mu.vercel.app",
+   "created": "2024-12-31",
+   "size": 192,
+   "flagship": false
+  },
+  {
+   "name": "Takeover",
+   "desc": "Every Russell 3000 company scored on 13 takeover signals from SEC filings",
+   "type": "data",
+   "url": "https://takeover.droov.info",
+   "created": "2026-11-02",
+   "size": 751,
+   "flagship": true
+  },
+  {
+   "name": "The Signal",
+   "desc": "Site for The Signal, a student collective at Penn",
+   "type": "products",
+   "url": "https://www.thesign.al",
+   "created": "2024-10-09",
+   "size": 419910,
+   "flagship": true
+  },
+  {
+   "name": "Traffic sim",
+   "desc": "An intersection before and after safety measures",
+   "type": "play",
+   "url": "https://trafficsim.vercel.app",
+   "created": "2025-12-08",
+   "size": 813,
+   "flagship": true
+  },
+  {
+   "name": "ylibs",
+   "desc": "",
+   "type": "products",
+   "url": "https://ylibs.vercel.app",
+   "created": "2025-10-01",
+   "size": 479,
+   "flagship": false
+  }
+ ]
+}
