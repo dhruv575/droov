@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Shell from '../Components/Site/Shell';
 import Morph, { TYPES, TYPE_NAME, TYPE_COLOR, VIEWS } from '../Components/Home/Morph';
 import { aiSearch } from '../lib/aiSearch';
 import reposData from '../Data/repos.json';
@@ -47,13 +48,6 @@ export default function IndexHome() {
   const hits = lit ? lit.filter(Boolean).length : items.length;
 
   useEffect(() => {
-    // The rest of the site is dark; this page is paper.
-    const prev = [document.documentElement.style.background, document.body.style.background];
-    document.documentElement.style.background = document.body.style.background = '#FAFAF9';
-    return () => { [document.documentElement.style.background, document.body.style.background] = prev; };
-  }, []);
-
-  useEffect(() => {
     const onKey = (e) => {
       if (e.target.tagName === 'INPUT') return;
       if (['1', '2', '3'].includes(e.key)) setView(Number(e.key) - 1);
@@ -87,19 +81,8 @@ export default function IndexHome() {
   const flagships = items.filter((it) => it.flagship);
 
   return (
-    <div className="ix-page">
+    <Shell wide>
     <div className="ix">
-      <header className="ix-top">
-        <Link to="/" className="ix-name">Dhruv Gupta</Link>
-        <nav>
-          <Link to="/projects">Projects</Link>
-          <Link to="/updates">Updates</Link>
-          <Link to="/chats">Writing</Link>
-          <Link to="/resume">Resume</Link>
-          <a href="https://github.com/dhruv575" target="_blank" rel="noreferrer">GitHub</a>
-        </nav>
-      </header>
-
       <p className="ix-bio">
         Currently building <a href="https://cosign.co/" target="_blank" rel="noreferrer">Cosign</a> at a16z
       </p>
@@ -126,7 +109,7 @@ export default function IndexHome() {
             </button>
           ))}
         </div>
-        <span className="ix-count">{lit ? `${hits} of ${items.length} match` : `${items.length} projects · one square each`}</span>
+        <span className="ix-count">{lit ? `${hits} of ${items.length} match` : `${items.length} projects, one square each`}</span>
       </div>
 
       <Morph items={items} view={view} lit={lit} onPick={open} height={typeof window !== 'undefined' && window.innerWidth < 600 ? 380 : 420} />
@@ -153,12 +136,12 @@ export default function IndexHome() {
       </section>
 
       <section className="ix-log">
-        <h2>Log</h2>
+        <h2>Updates</h2>
         {LOG.map((l) => (
           <Link key={l.text} to={l.href} className="ix-logrow"><span className="ix-mono">{l.date}</span><span>{l.text}</span></Link>
         ))}
       </section>
     </div>
-    </div>
+    </Shell>
   );
 }

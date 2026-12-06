@@ -2,17 +2,13 @@
 .morph-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
 .morph-axis {
   position: absolute; pointer-events: none; white-space: nowrap;
-  font: 11px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #8A8A82;
+  font: 12px/1 Geist, system-ui, sans-serif; color: #8A8A82; font-variant-numeric: tabular-nums;
 }
 .morph-axis.center { transform: translateX(-50%); }
-.morph-label {
-  position: absolute; pointer-events: none; transform: translate(-50%, -100%); white-space: nowrap;
-  font: 500 12px/1 Geist, system-ui, sans-serif; color: #0F0F0E; background: #FAFAF9; padding: 3px 5px;
-}
 .morph-tip {
   position: absolute; z-index: 2; pointer-events: none; width: max-content; max-width: 260px; padding: 10px 12px;
   background: #0F0F0E; color: #FAFAF9; font: 13px/1.4 Geist, system-ui, sans-serif;
   display: flex; flex-direction: column; gap: 3px;
 }
 .morph-tip span { color: #C9C9C2; }
-.morph-tip em { font: normal 11px 'Geist Mono', monospace; color: #8A8A82; text-transform: uppercase; letter-spacing: 0.04em; }
+.morph-tip em { font-style: normal; font-size: 12px; color: #8A8A82; }

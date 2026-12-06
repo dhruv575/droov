@@ -1,44 +1,12 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { HiOutlineArrowDown, HiOutlineMenu } from 'react-icons/hi';
-import ChatMessage from '../Components/Chat/ChatMessage';
-import Sidebar from '../Components/General/Sidebar';
-import { useIsMobile } from '../hooks/useIsMobile';
-import './ResumePage.css';
+import React, { useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
+import Shell, { PageHead } from '../Components/Site/Shell';
 
-const ResumePage = () => {
-  const chatEndRef = useRef(null);
-  const [showScrollButton, setShowScrollButton] = useState(false);
-  const isMobile = useIsMobile();
-  const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
+const mdLink = ({ node, children, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer">{children}</a>;
+const dedent = (s) => s.replace(/^ {2}/gm, '');
 
-  useEffect(() => {
-    setSidebarOpen(!isMobile);
-  }, [isMobile]);
-
-  const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    // Scroll to top on mount
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      
-      // Show button if not near bottom (within 200px)
-      setShowScrollButton(scrollTop + windowHeight < documentHeight - 200);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Check initial state
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export default function ResumePage() {
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const educationContent = `Dhruv will be graduating from the **University of Pennsylvania** in May 2027 with a Bachelors of Engineering in **Artificial Intelligence**. He has a 3.96 GPA, and his coursework runs through Data Structures and Algorithms, Big Data Analytics, Linear Algebra for ML & AI, and Optimization.`;
 
@@ -71,66 +39,24 @@ const ResumePage = () => {
   Outside of code: 4x AIME qualifier, top 20% at the Chicago Trading Competition, and a standing interest in Arsenal, the Celtics, jewelry design, and cooking.
   `;
 
+
+  const sections = [
+    ['Education', educationContent],
+    ['Work', workExperienceContent],
+    ['On campus', leadershipContent],
+    ['On my own', projectsContent],
+  ];
+
   return (
-    <div className="resume-page">
-      <div className="layout-container">
-        {/* Left Sidebar */}
-        <Sidebar isOpen={sidebarOpen} onToggle={setSidebarOpen} />
-
-        {/* Main Content */}
-        <main className={`main-content ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
-          {/* Mobile Hamburger Menu Button */}
-          <button 
-            className="mobile-hamburger-btn"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label="Toggle menu"
-          >
-            <HiOutlineMenu />
-          </button>
-
-          {/* Sidebar toggle button when closed (desktop only) */}
-          {!sidebarOpen && (
-            <button 
-              className="sidebar-toggle-btn"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open sidebar"
-            >
-              <HiOutlineMenu />
-            </button>
-          )}
-
-          <div className="chat-container">
-            <ChatMessage role="user" content="What's his academic background?" />
-            <ChatMessage role="assistant" content={educationContent} />
-
-            <ChatMessage role="user" content="Well what has he actually done outside the classroom?" />
-            <ChatMessage role="assistant" content={workExperienceContent} />
-
-            <ChatMessage role="user" content="On campus?" />
-            <ChatMessage role="assistant" content={leadershipContent} />
-
-            <ChatMessage role="user" content="What has he built on his own?" />
-            <ChatMessage role="assistant" content={projectsContent} />
-
-            <ChatMessage role="user" content="Can I download this?" />
-            <ChatMessage 
-              role="assistant" 
-              content="Yes! You can [Download DhruvGuptaResume](/ResumeDhruvGupta.pdf)."
-            />
-
-            <div ref={chatEndRef} />
-
-            {showScrollButton && (
-              <button className="scroll-to-bottom-btn" onClick={scrollToBottom} aria-label="Scroll to bottom">
-                <HiOutlineArrowDown />
-              </button>
-            )}
-          </div>
-        </main>
-      </div>
-    </div>
+    <Shell>
+      <PageHead title="Resume">AI at Penn, now building Cosign at a16z.</PageHead>
+      <a className="site-button" href="/ResumeDhruvGupta.pdf" target="_blank" rel="noreferrer">Download PDF</a>
+      {sections.map(([title, md]) => (
+        <section key={title} className="site-section">
+          <h2>{title}</h2>
+          <div className="site-prose"><ReactMarkdown components={{ a: mdLink }}>{dedent(md)}</ReactMarkdown></div>
+        </section>
+      ))}
+    </Shell>
   );
-};
-
-export default ResumePage;
-
+}

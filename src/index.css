@@ -1,69 +1,10 @@
-@import './styles/tokens.css';
-
-html {
-  overflow-x: hidden;
-  background-color: var(--surface-2);
-}
-
+html, body, #root { margin: 0; background: #FAFAF9; overflow-x: hidden; }
 body {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  overflow-x: hidden;
-  background-color: var(--surface-2);
+  font-family: Geist, system-ui, -apple-system, sans-serif;
+  font-size: 16px; line-height: 1.5; color: #0F0F0E;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-
-#root {
-  overflow-x: hidden;
-  background-color: var(--surface-2);
-}
-
-h1,
-h2,
-h3,
-h4 {
-  letter-spacing: -0.02em;
-}
-
-code {
-  font-family: var(--font-mono);
-}
-
-::selection {
-  background-color: var(--accent-soft);
-  color: var(--text-primary);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-ring);
-  outline-offset: 2px;
-}
-
-/* Global scrollbar treatment */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: var(--r-pill);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
+::selection { background: #DCE4FB; color: #0F0F0E; }
+:focus-visible { outline: 2px solid #1F4FE0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

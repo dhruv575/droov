@@ -3,11 +3,9 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'r
 import IndexHome from './Pages/IndexHome';
 
 // Everything but the homepage loads on demand, so the first page stays small.
-const Home = lazy(() => import('./Pages/Home'));
 const ChatPage = lazy(() => import('./Pages/ChatPage'));
 const ChatsPage = lazy(() => import('./Pages/ChatsPage'));
 const NewsletterPage = lazy(() => import('./Pages/NewsletterPage'));
-const NewHome = lazy(() => import('./Pages/NewHome'));
 const ResumePage = lazy(() => import('./Pages/ResumePage'));
 const NotFoundPage = lazy(() => import('./Pages/NotFoundPage'));
 const ProjectsPage = lazy(() => import('./Pages/ProjectsPage'));
@@ -18,15 +16,14 @@ const UpdatePage = lazy(() => import('./Pages/UpdatePage'));
 
 const SITE = 'https://www.droov.info';
 const SECTION = { projects: 'Projects', updates: 'Updates', chats: 'Writing', research: 'Research', resume: 'Resume', demos: 'Demos', newsletter: 'Newsletter' };
-const titleCase = (s) => decodeURIComponent(s).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
 /** Per-route <title>, canonical URL, and noindex for the old homepages. */
 function RouteMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const [section, item] = pathname.split('/').filter(Boolean);
-    const parts = [item && titleCase(item), SECTION[section]].filter(Boolean);
-    document.title = parts.length ? `${parts.join(' · ')} · Dhruv Gupta` : 'Dhruv Gupta';
+    const [section] = pathname.split('/').filter(Boolean);
+    // Pages with their own heading refine this through <PageHead>.
+    document.title = SECTION[section] ? `${SECTION[section]} · Dhruv Gupta` : 'Dhruv Gupta';
 
     const head = document.head;
     let canonical = head.querySelector('link[rel="canonical"]');
@@ -34,7 +31,7 @@ function RouteMeta() {
     canonical.href = SITE + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''));
 
     let robots = head.querySelector('meta[name="robots"]');
-    const hide = section === 'old' || section === 'v2' || (section && !SECTION[section]);
+    const hide = Boolean(section && !SECTION[section]);
     if (hide && !robots) { robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; head.appendChild(robots); }
     if (!hide && robots) robots.remove();
   }, [pathname]);
@@ -47,8 +44,8 @@ function AppContent() {
     <RouteMeta />
     <Routes>
       <Route path="/" element={<IndexHome />} />
-      <Route path="/v2" element={<NewHome />} />
-      <Route path="/old" element={<Home />} />
+      <Route path="/v2" element={<Navigate to="/" replace />} />
+      <Route path="/old" element={<Navigate to="/" replace />} />
       <Route path="/resume" element={<ResumePage />} />
       <Route path="/projects" element={<ProjectsPage />} />
       <Route path="/demos" element={<DemosPage />} />

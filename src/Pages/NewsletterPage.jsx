@@ -1,22 +1,11 @@
 import React from 'react';
-import './NewsletterPage.css';
+import Shell, { PageHead } from '../Components/Site/Shell';
 
-const NewsletterPage = () => {
+export default function NewsletterPage() {
   return (
-    <div className="newsletter-page">
-      <iframe
-        src="https://forms.gle/pEcKx5htVBfrv2UQ8"
-        width="100%"
-        height="100%"
-        frameBorder="0"
-        marginHeight="0"
-        marginWidth="0"
-        title="Newsletter Signup"
-      >
-        Loading…
-      </iframe>
-    </div>
+    <Shell>
+      <PageHead title="Newsletter">Get the quarterly updates by email.</PageHead>
+      <iframe src="https://forms.gle/pEcKx5htVBfrv2UQ8" title="Newsletter signup" style={{ width: '100%', height: 900, border: 0 }}>Loading…</iframe>
+    </Shell>
   );
-};
-
-export default NewsletterPage;
+}

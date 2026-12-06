@@ -53,7 +53,7 @@ function layout(items, w, h) {
   });
   TYPES.forEach((t, li) => axes[1].push({ x: pad, y: 10 + li * laneH + laneH - 18, text: TYPE_NAME[t], align: 'left' }));
   for (let y = firstYear; y < new Date(Y1).getUTCFullYear(); y++) axes[1].push({ x: tx(`${y}-01-01`), y: h - 22, text: String(y), align: 'center' });
-  axes[1].push({ x: undatedX + 6, y: h - 22, text: 'undated', align: 'center' });
+  axes[1].push({ x: undatedX + 6, y: h - 22, text: 'Undated', align: 'center' });
 
   // 2 · By size: squares scaled by codebase size, packed in rows, biggest first.
   const order = items.map((it, i) => [it, i]).sort((a, b) => (b[0].size || 0) - (a[0].size || 0));
@@ -71,7 +71,7 @@ function layout(items, w, h) {
   let scale = 140, packed = pack(scale);
   while (packed.bottom > h - 44 && scale > 16) { scale -= 4; packed = pack(scale); }
   out[2] = packed.res;
-  axes[2].push({ x: pad, y: h - 22, text: 'Area grows with codebase size · smallest squares have no public repo', align: 'left' });
+  axes[2].push({ x: pad, y: h - 22, text: 'Area grows with codebase size. The smallest squares have no public repo.', align: 'left' });
   return { out, axes };
 }
 
