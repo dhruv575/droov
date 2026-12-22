@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Guide to Getting Technical",
+    "description": "A guide for people with little to no technical experience to build and deploy their first project.",
+    "href": "https://guide.droov.info",
+    "kind": "Guide"
+  },
+  {
+    "title": "Are quant firms unethical?",
+    "description": "What are quant firms, how do they make money, and is the way they make money moral?",
+    "href": "/preview/are-quant-firms-unethical",
+    "kind": "Essay"
+  },
+  {
+    "title": "Be Audacious",
+    "description": "How I pivoted from Morgan Stanley and Jane Street by forcing my way into working at Kalshi, Polymarket, MTS, and a16z in the span of 8 months.",
+    "href": "/preview/be-audacious",
+    "kind": "Essay"
+  },
+  {
+    "title": "Democratize Making a Living from Creation",
+    "description": "As AI makes producing art cheaper, creatives must shift their focus towards actually capturing value from their creations.",
+    "href": "/preview/artistic-monetization",
+    "kind": "Essay"
+  }
+]

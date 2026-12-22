@@ -1,0 +1,205 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{iftex}
+\ifpdftex
+  \input{glyphtounicode}
+\else
+  \usepackage{fontspec} % XeTeX: no ligatures, so ATS parsers read plain letters
+  \defaultfontfeatures{Ligatures=NoCommon}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf, ItalicFont=lmroman10-italic.otf,
+    SmallCapsFont=lmromancaps10-regular.otf]
+\fi
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-1.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\normalsize
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+% Ensure that generated PDF is machine readable/ATS parsable
+\ifpdftex\pdfgentounicode=1\fi
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-4pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-1pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=2pt, itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Dhruv Gupta} \\ \vspace{1pt}
+    \small 510-402-9170 $|$ \href{mailto:dhruvgup@seas.upenn.edu}{\underline{dhruvgup@seas.upenn.edu}} $|$
+    \href{https://linkedin.com/in/dhruv-gupta-norcal}{\underline{linkedin.com/in/dhruv-gupta-norcal}} $|$
+    \href{https://github.com/dhruv575}{\underline{github.com/dhruv575}} $|$
+    \href{https://www.droov.info/}{\underline{droov.info}}
+\end{center}
+
+\vspace{-21pt} % Reduce space between contact information and section
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Pennsylvania}{Aug 2023 -- May 2027}
+      {Bachelor of Science in Engineering, Artificial Intelligence; GPA: 3.96/4.00}{Philadelphia, PA}
+      \resumeItemListStart
+        \resumeItem{Coursework: Data Structures and Algorithms, Big Data Analytics, Linear Algebra for ML \& AI, Optimization}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Andreessen Horowitz (a16z)}{Sept 2026 -- Jan 2027}
+      {Product, Engineering, and Investing}{San Francisco, CA}
+      \resumeItemListStart
+        \resumeItem{Core engineer on the 3-person team that built and launched \href{https://cosign.co/}{\underline{Cosign}}, a16z's professional reputation network (Next.js, React Native, Convex); 50,000+ signups and 250,000+ weekly page visits within 3 months}
+        \resumeItem{Built job search over 800,000+ open roles from company hiring systems, driving 24,000+ apply clicks}
+        \resumeItem{Developed Ask Cosign, an AI network search agent answering 4,500+ questions a month, plus an MCP server and developer API for outside agents}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Jane Street}{May 2026 -- Aug 2026}
+      {Strategy and Product Intern}{New York, NY}
+      \resumeItemListStart
+        \resumeItem{Built the Generalized Metric Alert System, which detects spikes in financial metrics, attributes them to specific trading strategies, and alerts the relevant team members}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {MTS}{Apr 2026 -- May 2026}
+      {Head of Technology}{San Francisco, CA}
+      \resumeItemListStart
+        \resumeItem{Built the web app and backend for \href{https://www.mts.now/}{\underline{MTS}}, a livestreamed news show on X (React, Cloudflare Workers, Postgres)}
+        \resumeItem{Created \href{https://drops.mts.now/}{\underline{Drops}}, a series of interactive data briefings that led to sponsorships from NVIDIA and Lovable}
+        \resumeItem{Shipped semantic search over 199 exhibits in \href{https://evidence.mts.now/}{\underline{Musk v. OpenAI}}, with live court transcription; 3,000,000+ views}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Polymarket}{Nov 2025 -- Apr 2026}
+      {Growth Engineering}{New York, NY}
+      \resumeItemListStart
+        \resumeItem{Led automation and design for newsletters including the \href{https://polymarket.com/polygraph}{\underline{daily insights newsletter}}, reaching 1,000,000+ readers and driving \$1,000,000+ in daily deposits}
+        \resumeItem{Developed \href{https://thespread.news/}{\underline{The Spread}}, a news aggregator that feeds partner X accounts and newsletters; wrote 4 research articles for \href{https://news.polymarket.com/}{\underline{Polymarket's Substack}} with 100,000+ views}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Morgan Stanley}{May 2025 -- Aug 2025}
+      {Fixed Income Quant Intern}{New York, NY}
+      \resumeItemListStart
+        \resumeItem{Developed interpretable XGBoost models predicting monthly mortgage prepayment and default at the loan level, and the loan-pool cash flow engine built on them; in production for \$1B+ in annual lending}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{\href{https://takeover.droov.info/}{\underline{Takeover}}} $|$ \emph{TypeScript, Next.js, Postgres, SEC EDGAR}}{May 2026 -- Nov 2026}
+          \resumeItemListStart
+            \resumeItem{Built a model that ranks Russell 3000 companies by takeover likelihood from SEC filings; in backtests on 2020--2024 private equity buyouts it reached 0.79 AUC, with its top decile acquired at 4.1x the average rate}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{\href{https://uncertainty-labs.com/brief?code=RLLP378D}{\underline{Uncertainty Labs}}} $|$ \emph{Rust, Python, Bayesian inference}}{Jan 2026}
+          \resumeItemListStart
+            \resumeItem{Built a Rust implementation of the WALNUTS MCMC sampler that runs 200,000 draws of Neal's Funnel in 0.5s vs. 154s for PyMC; used it to forecast Polymarket prices from order book data}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------LEADERSHIP-----------
+\section{Leadership and Teaching}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Hack4Impact}{Sept 2023 -- Present}
+      {Co-director}{Philadelphia, PA}
+      \resumeItemListStart
+          \resumeItem{Lead 40 student developers building software for nonprofits; doubled output from 3 to 6 projects a semester}
+      \resumeItemListEnd
+    \resumeSubheading
+      {University of Pennsylvania}{Jan 2025 -- May 2026}
+      {Teaching Assistant}{Philadelphia, PA}
+      \resumeItemListStart
+        \resumeItem{Led recitations and office hours for 120 students in Linear Algebra for ML \& AI; also TA'd Linguistics}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Skills and Awards}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript, JavaScript, Rust, Java, Ruby on Rails, SQL} \\
+     \textbf{Tools}{: React, Next.js, React Native, Convex, Postgres, Cloudflare Workers, PyTorch, scikit-learn, Pandas, NumPy} \\
+     \textbf{Awards}{: 4x AIME qualifier, Top 20\% at Chicago Trading Competition} \\
+     \textbf{Interests}{: Arsenal FC, Boston Celtics, jewelry design, hiking, stair mastering, cooking}
+    }}
+ \end{itemize}
+
+\end{document}

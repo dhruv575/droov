@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Shell, { PageHead } from '../Components/Site/Shell';
 import chatsData from '../Data/chats.json';
 import researchData from '../Data/research.json';
+import writingData from '../Data/writing.json';
 
 const slug = (s) => s.replace(/\s+/g, '-').toLowerCase();
 const byDate = (a, b) => new Date(b.date) - new Date(a.date);
@@ -38,6 +39,13 @@ export default function ChatsPage() {
   return (
     <Shell>
       <PageHead title="Writing">Essays, research on prediction markets, and longer notes on old projects.</PageHead>
+
+      <section className="site-section">
+        <h2>On X <a href="https://x.com/droovg" target="_blank" rel="noreferrer">@droovg →</a></h2>
+        <div className="site-list">
+          {writingData.map((p) => <Row key={p.href} meta={p.kind} title={p.title} text={p.description} href={p.href} />)}
+        </div>
+      </section>
 
       <section className="site-section">
         <h2>Substack <a href="https://substack.com/@droovg" target="_blank" rel="noreferrer">All posts →</a></h2>

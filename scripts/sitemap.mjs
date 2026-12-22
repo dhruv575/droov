@@ -11,6 +11,7 @@ read('updates')
   .forEach((u) => paths.push(`/updates/${slug(u.title)}`));
 read('chats').forEach((c) => paths.push(`/chats/${slug(c.chatTitle || c.title)}`));
 read('research').forEach((r) => paths.push(`/research/${slug(r.chatTitle || r.title)}`));
+read('writing').filter((w) => w.href.startsWith('/')).forEach((w) => paths.push(w.href));
 read('demos').forEach((d) => paths.push(`/demos/${slug(d.name)}`));
 
 const today = new Date().toISOString().slice(0, 10);

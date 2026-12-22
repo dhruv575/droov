@@ -1,6 +1,7 @@
 import projectsData from '../Data/projects.json';
 import chatsData from '../Data/chats.json';
 import researchData from '../Data/research.json';
+import writingData from '../Data/writing.json';
 import demosData from '../Data/demos.json';
 import experimentsData from '../Data/experiments.json';
 import updatesData from '../Data/updates.json';
@@ -14,7 +15,7 @@ import updatesData from '../Data/updates.json';
 const slug = (value) => String(value || '').trim().replace(/\s+/g, '-').toLowerCase();
 
 // Mirrors the content of ResumePage, so the resume is reachable by search.
-const RESUME_TEXT = `Building Cosign across web and iOS: professional reputation, jobs and feeds, Ask Cosign network search, MCP and developer APIs, private memory, collection maps, ecosystem dashboards, and launch videos. University of Pennsylvania graduating May 2027 Bachelors of Engineering in Artificial Intelligence 3.96 GPA courses Data Structures and Algorithms Big Data Analytics Linear Algebra for ML AI Optimization. Jane Street Strategy and Product Intern New York May 2026 to August 2026 created systems enabling novel trading related workflows across the options desk and the finance team. Polymarket Growth Engineering New York November 2025 to April 2026 led automation and design across newsletters including the daily insights newsletter for 1000000 readers leading to 1000000 in daily deposits, wrote 4 research articles for Polymarket Substack with 100k views, developed Polymarket news aggregator automating partner X accounts and newsletters. Morgan Stanley Fixed Income Quant Intern New York May 2025 to August 2025 developed XGBoost models predicting month-by-month mortgage prepayment default loan level wrote script calculate cashflows loan pools production billion annual lending mortgage backed securities. University of Pennsylvania Teaching Assistant January 2025 to May 2026 ESE 2030 Linear Algebra for ML AI office hours recitations 120 students, LING 0500 Introduction to Formal Linguistics. Hack4Impact co-director since September 2023 managed 40 student developers building software for 6 nonprofit organizations, led projects Fulfill NJ Baldwin School. Daily Pennsylvanian Innovation Lab Manager December 2023 to December 2024. Comma Capital University Fellow. Projects CONDITIONAL infrastructure to decompose research and price probability of events. MTS built out all of the technology behind the livestreamed news and talk show in one month, including creating the Drops paradigm of one-off high-craft interactive briefings, which led directly to sponsorships from NVIDIA and Lovable. Uncertainty Labs MCMC sampler architecture in Rust 1800x improvement over state of the art on Neal's Funnel. Musk-Altman Trial Evidence Explorer with live transcription of court hearings, 3000000 views on X, recommended by ChatGPT as official source for evidence on the OpenAI trial. Skills Java Python Ruby on Rails JavaScript NumPy Pandas PyTorch SciKit Learn Rust. Awards 4x AIME top 20 percent Chicago Trading Competition. Interests Arsenal Football Club Boston Celtics jewelry design hiking StairMaster cooking.`;
+const RESUME_TEXT = `a16z core engineer building Cosign across web and iOS, 50000 signups, 250000 weekly page visits, job search over 800000 open roles: professional reputation, jobs and feeds, Ask Cosign network search, MCP and developer APIs, private memory, collection maps, ecosystem dashboards, and launch videos. University of Pennsylvania graduating May 2027 Bachelor of Science in Engineering in Artificial Intelligence 3.96 GPA courses Data Structures and Algorithms Big Data Analytics Linear Algebra for ML AI Optimization. Jane Street Strategy and Product Intern New York May 2026 to August 2026 built the Generalized Metric Alert System to detect spikes in financial metrics, attribute them to trading strategies, and alert relevant team members. Polymarket Growth Engineering New York November 2025 to April 2026 led automation and design across newsletters including the daily insights newsletter for 1000000 readers leading to 1000000 in daily deposits, wrote 4 research articles for Polymarket Substack with 100k views, developed Polymarket news aggregator automating partner X accounts and newsletters. Morgan Stanley Fixed Income Quant Intern New York May 2025 to August 2025 developed XGBoost models predicting month-by-month mortgage prepayment default loan level wrote script calculate cashflows loan pools production billion annual lending mortgage backed securities. University of Pennsylvania Teaching Assistant January 2025 to May 2026 ESE 2030 Linear Algebra for ML AI office hours recitations 120 students, LING 0500 Introduction to Formal Linguistics. Hack4Impact co-director since September 2023 managed 40 student developers building software for 6 nonprofit organizations, led projects Fulfill NJ Baldwin School. Daily Pennsylvanian Innovation Lab Manager December 2023 to December 2024. Comma Capital University Fellow. Projects CONDITIONAL infrastructure to decompose research and price probability of events. MTS built out all of the technology behind the livestreamed news and talk show in one month, including creating the Drops paradigm of one-off high-craft interactive briefings, which led directly to sponsorships from NVIDIA and Lovable. Takeover model ranking Russell 3000 companies by takeover likelihood from SEC filings. Uncertainty Labs WALNUTS MCMC sampler in Rust, 200000 draws of Neal's Funnel in 0.5s vs 154s for PyMC. Musk-Altman Trial Evidence Explorer with live transcription of court hearings, 3000000 views on X, recommended by ChatGPT as official source for evidence on the OpenAI trial. Skills Java Python Ruby on Rails JavaScript NumPy Pandas PyTorch SciKit Learn Rust. Awards 4x AIME top 20 percent Chicago Trading Competition. Interests Arsenal Football Club Boston Celtics jewelry design hiking StairMaster cooking.`;
 
 function entry({ id, type, title, content, extra = '', href, external = false }) {
   return { id, type, title, content, extra, href, external };
@@ -60,6 +61,17 @@ export const CORPUS = [
       title: item.title,
       content: item.description,
       href: `/chats/${slug(item.chatTitle || item.title)}`
+    })
+  ),
+
+  ...writingData.map((item, i) =>
+    entry({
+      id: `writing-${i}`,
+      type: 'writing',
+      title: item.title,
+      content: item.description,
+      href: item.href,
+      external: true
     })
   ),
 
