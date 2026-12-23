@@ -14,11 +14,12 @@ const SYN = {
   research: 'research', model: 'research', models: 'research', quant: 'research',
   product: 'products', products: 'products', app: 'products', apps: 'products', tool: 'products', tools: 'products',
 };
+const FILLER = new Set('the and for are was with about which what who how has have did does any all his her him you your that this from project projects made make built show find dhruv'.split(' '));
 const norm = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
 const external = (u) => /^https?:/.test(u || '');
 
 function keywordLit(q) {
-  const words = q.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+  const words = q.toLowerCase().split(/\W+/).filter((w) => w.length > 2 && !FILLER.has(w));
   if (!words.length) return null;
   const types = new Set(words.map((w) => SYN[w]).filter(Boolean));
   const content = words.filter((w) => !SYN[w]);

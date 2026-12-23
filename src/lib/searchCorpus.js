@@ -5,6 +5,7 @@ import writingData from '../Data/writing.json';
 import demosData from '../Data/demos.json';
 import experimentsData from '../Data/experiments.json';
 import updatesData from '../Data/updates.json';
+import { items as showcase, TYPE_NAME } from '../Components/Sky/projects';
 
 /**
  * The single searchable catalog of the site. Both the instant keyword pass and
@@ -39,6 +40,19 @@ export const CORPUS = [
       extra: (item.tech || []).join(' '),
       href: item.link,
       external: /^https?:\/\//.test(item.link || '')
+    })
+  ),
+
+  // Projects on the site that the older list doesn't describe.
+  ...showcase.filter((item) => !projectsData.some((p) => p.name === item.name)).map((item, i) =>
+    entry({
+      id: `showcase-${i}`,
+      type: 'project',
+      title: item.name,
+      content: item.desc || '',
+      extra: TYPE_NAME[item.type],
+      href: item.url,
+      external: /^https?:\/\//.test(item.url)
     })
   ),
 
