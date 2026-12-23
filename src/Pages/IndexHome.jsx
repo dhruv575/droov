@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Shell from '../Components/Site/Shell';
+import ProjectCard from '../Components/Site/ProjectCard';
 import { items, TYPES, TYPE_NAME } from '../Components/Sky/projects';
 import { setSky } from '../Components/Sky/skyStore';
 import { aiSearch } from '../lib/aiSearch';
@@ -15,7 +16,7 @@ const SYN = {
   data: 'data', story: 'data', stories: 'data', journalism: 'data', drops: 'data', research: 'data',
   product: 'products', products: 'products', app: 'products', apps: 'products', tool: 'products', tools: 'products',
 };
-const FIRST = 8;
+const FIRST = 9;
 const norm = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
 const external = (u) => /^https?:/.test(u || '');
 
@@ -54,9 +55,9 @@ export default function IndexHome() {
   }, [q, ai, type]);
 
   useEffect(() => { setSky({ lit }); }, [lit]);
-  useEffect(() => () => { abort.current?.abort(); setSky({ lit: null, hot: -1 }); }, []);
+  useEffect(() => () => { abort.current?.abort(); setSky({ lit: null, hot: -1, look: null }); }, []);
 
-  const found = items.map((it, i) => ({ it, i })).filter(({ it, i }) => (lit ? lit[i] : it.flagship));
+  const found = items.map((it, i) => ({ it, i })).filter(({ it, i }) => (lit ? lit[i] : true));
   const rows = all ? found : found.slice(0, FIRST);
 
   const typed = (next) => { setQ(next); setType(null); setAll(false); if (ai.status !== 'idle') { abort.current?.abort(); setAi({ status: 'idle', answer: '', urls: null }); } };
@@ -88,8 +89,8 @@ export default function IndexHome() {
           intelligence at Penn. Before this I made things at Jane Street, MTS and Polymarket.
         </p>
         <p>
-          My name is Sanskrit for the pole star, the one the rest of the sky turns around. The bear is Ursa Major, which never
-          stops circling it. The bright stars are {items.length} projects I've made.
+          My name is Sanskrit for the pole star, the one the rest of the sky turns around. The bear is Ursa Major, the
+          constellation that circles it. The bright stars are {items.length} things I've made.
         </p>
       </section>
 
@@ -102,7 +103,7 @@ export default function IndexHome() {
         <div className="home-pills" role="group" aria-label="Show one type of project">
           {[null, ...TYPES].map((t) => (
             <button key={t || 'all'} type="button" aria-pressed={!q && type === t} onClick={() => { typed(''); setType(t); }}>
-              {t ? TYPE_NAME[t] : 'Highlights'}{t && <i>{items.filter((it) => it.type === t).length}</i>}
+              {t ? TYPE_NAME[t] : 'All'}{t && <i>{items.filter((it) => it.type === t).length}</i>}
             </button>
           ))}
         </div>
@@ -111,12 +112,8 @@ export default function IndexHome() {
           {ai.status === 'error' && <p className="home-answer">Ask isn't available right now. These are keyword matches.</p>}
           {!found.length && <p className="home-answer">No projects match “{q}”.</p>}
         </div>
-        <div onPointerLeave={() => setSky({ hot: -1 })}>
-          {rows.map(({ it, i }) => (
-            <Go key={it.name} href={it.url} className="home-row" onPointerEnter={() => setSky({ hot: i })} onFocus={() => setSky({ hot: i })} onBlur={() => setSky({ hot: -1 })}>
-              <b>{it.name}</b><span>{it.desc}</span><em>{it.created?.slice(0, 4)}</em>
-            </Go>
-          ))}
+        <div className={`pc-grid${lit ? '' : ' lead'}`}>
+          {rows.map(({ it, i }) => <ProjectCard key={it.name} it={it} index={i} />)}
         </div>
         {found.length > FIRST && <button type="button" className="home-more" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${found.length}`}</button>}
       </section>

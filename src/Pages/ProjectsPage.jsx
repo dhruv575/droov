@@ -1,31 +1,17 @@
 import React from 'react';
 import Shell, { PageHead } from '../Components/Site/Shell';
+import ProjectCard from '../Components/Site/ProjectCard';
+import { items } from '../Components/Sky/projects';
 import projectsData from '../Data/projects.json';
 
-const PINNED = ['Cosign', 'MTS', 'CONDITIONAL', 'Uncertainty Labs', 'The Spread', '877UNMPLYD'];
-const host = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
-const ordered = [
-  ...PINNED.map((n) => projectsData.find((p) => p.name === n)).filter(Boolean),
-  ...projectsData.filter((p) => !PINNED.includes(p.name)),
-];
+const more = Object.fromEntries(projectsData.map((p) => [p.name, p]));
 
 export default function ProjectsPage() {
   return (
     <Shell>
-      <PageHead title="Projects">
-        Prediction-market tools, AI products and interactive data stories. Every star on the homepage is here or on GitHub.
-      </PageHead>
-      <div className="site-list">
-        {ordered.map((p) => (
-          <a key={p.name} className="site-row" href={p.link} target="_blank" rel="noreferrer">
-            <span className="site-row-meta">{host(p.link)}</span>
-            <div>
-              <div className="site-row-title">{p.name}</div>
-              <p className="site-row-text">{p.desc}</p>
-              {p.tech?.length > 0 && <p className="site-row-tags">{p.tech.join(', ')}</p>}
-            </div>
-          </a>
-        ))}
+      <PageHead title="Projects">Prediction-market tools, AI products, games and data stories. These are the real sites, so go ahead and use them.</PageHead>
+      <div className="pc-grid lead">
+        {items.map((it, i) => <ProjectCard key={it.name} index={i} it={{ ...it, desc: more[it.name]?.desc || it.desc }} tech={more[it.name]?.tech} />)}
       </div>
     </Shell>
   );

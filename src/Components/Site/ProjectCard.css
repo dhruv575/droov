@@ -1,0 +1,23 @@
+.pc-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--fill); isolation: isolate; transition: border-color 0.2s; }
+.pc:hover .pc-frame { border-color: var(--line-strong); }
+.pc-frame.playing { border-color: var(--link); }
+.pc-frame img, .pc-frame video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.site .pc-frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; border-radius: 0; background: transparent; color-scheme: normal; transform-origin: 0 0; opacity: 0; transition: opacity 0.35s; }
+.site .pc-frame iframe.ready { opacity: 1; }
+.site .pc-cover { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 0 18px; border: 0; background: none; cursor: pointer; }
+.pc-cover span { padding: 8px 16px; border-radius: 999px; background: #f2f2f0; color: #16181b; font: 500 13px Geist, sans-serif; box-shadow: 0 4px 18px rgb(0 0 0 / 0.35); opacity: 0; transform: translateY(6px); transition: opacity 0.18s, transform 0.18s; }
+.pc-cover:hover span, .pc-cover:focus-visible span { opacity: 1; transform: none; }
+.pc-cover:focus-visible { outline-offset: -4px; border-radius: var(--radius); }
+.pc-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 12px 2px 0; }
+.pc h3 { margin: 0; font-size: 17px; font-weight: 500; }
+.pc h3 a:hover { color: var(--link); }
+.site .pc-link { font-size: 13px; color: var(--muted); }
+.site .pc-link:hover { color: var(--link); }
+.pc p { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.55; color: var(--soft); }
+.pc .pc-tech { font-size: 13px; color: var(--muted); }
+
+/* Three big ones, then pairs. */
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+.pc-grid.lead > :nth-child(-n+3) { grid-column: 1 / -1; }
+@media (hover: none) { .pc-cover span { opacity: 1; transform: none; } }
+@media (max-width: 720px) { .pc-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
