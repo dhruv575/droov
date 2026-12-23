@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { items, TYPES, TYPE_NAME } from './projects';
 import { place as layout } from './layout';
-import { readSky } from './skyStore';
+import { clock, covered } from './clock';
+import { readSky, setSky } from './skyStore';
 import './Sky.css';
 
 const RAD = Math.PI / 180;
@@ -96,73 +97,87 @@ export default function Sky() {
   useEffect(() => {
     const el = canvas.current;
     const ctx = el.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const small = window.innerWidth < 960;
+    const field = small ? FIELD.slice(0, 300) : FIELD; const dust = small ? DUST.slice(0, 600) : DUST;
+    const back = document.createElement('canvas'); const bg = back.getContext('2d'); let drawn = '';
     const points = PROJECTS.map(() => [0, 0]);
     let W = 0; let H = 0; let px = 0; let py = 0; let scale = 1;
     let ink = '#fff'; let blue = '#60a5fa';
     let turn = siderealNow();
-    let exposure = 0; let held = false; let push = 0;
+    let exposure = 0; let push = 0;
     let meteorAt = performance.now() + 7000; let meteor = [window.innerWidth * 0.5, window.innerHeight * 0.12, 1];
     let hover = -1; let overPole = false; let onBear = false; let mouse = null;
     let lit = null; let lines = [];
-    let scroll = window.scrollY; let last = performance.now(); let raf = 0;
+    let scroll = window.scrollY;
 
     const colours = () => {
       const css = getComputedStyle(el);
-      ink = css.color; blue = css.outlineColor;
+      ink = css.color; blue = css.outlineColor; drawn = '';
     };
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = document.documentElement.clientWidth; H = window.innerHeight;
       el.width = W * dpr; el.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const soft = Math.min(dpr, 1.5);  // faint things don't need every pixel
+      back.width = W * soft; back.height = H * soft; bg.setTransform(soft, 0, 0, soft, 0, 0); drawn = '';
       ({ px, py, scale } = layout());
     };
     const place = (star, back = 0) => {
       const h = (turn + star.a - back) * RAD;
       return [px - star.r * scale * Math.sin(h), py - star.r * scale * Math.cos(h)];
     };
-    const dot = (x, y, s) => ctx.fillRect(x - s / 2, y - s / 2, s, s);
     const disc = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+
+    // The far sky: dust, faint stars and their trails. It barely moves, so it's painted once and reused.
+    const paintBack = () => {
+      bg.clearRect(0, 0, W, H); bg.fillStyle = ink; bg.strokeStyle = ink; bg.lineCap = 'butt';
+      const open = Math.min(1, exposure / 60);
+      for (const grain of dust) {
+        const [x, y] = place(grain);
+        if (x > 0 && x < W && y > 0 && y < H) { bg.globalAlpha = grain.b * (1 - open * 0.45); bg.fillRect(x, y, grain.s, grain.s); }
+      }
+      const arc = exposure * RAD;
+      const far = Math.hypot(Math.max(px, W - px), Math.max(py, H - py));
+      const streak = (star, bright, wide) => {
+        const rr = star.r * scale;
+        if (rr > far || rr * arc < 1) return;
+        const from = -Math.PI / 2 - (turn + star.a) * RAD;
+        bg.lineWidth = wide;
+        for (let k = 0; k < 4; k += 1) {  // each pass shorter and laid on top, so the light fades towards the tail
+          bg.globalAlpha = bright * (0.10 + 0.07 * k);
+          bg.beginPath(); bg.arc(px, py, rr, from, from + arc * [1, 0.72, 0.45, 0.2][k]); bg.stroke();
+        }
+      };
+      if (exposure > 0.25) {
+        for (const star of field) streak(star, star.b, star.s * 1.35);
+        for (const star of DIPPERS) streak(star, 1, 1.5);
+        for (const star of PROJECTS) streak(star, 1.35, 1.7);
+      }
+      for (const star of field) {
+        const [x, y] = place(star);
+        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
+        bg.globalAlpha = star.b; bg.beginPath(); bg.arc(x, y, star.s, 0, 7); bg.fill();
+      }
+      for (const star of DIPPERS) { const [x, y] = place(star); bg.globalAlpha = star.b; bg.beginPath(); bg.arc(x, y, star.s, 0, 7); bg.fill(); }
+      if (W >= 960) {  // keep the rings quiet behind the words
+        const left = W / 2 - 540; const veil = bg.createLinearGradient(left - 130, 0, left + 760, 0);
+        veil.addColorStop(0, 'rgba(0,0,0,0)'); veil.addColorStop(0.18, 'rgba(0,0,0,0.86)'); veil.addColorStop(0.58, 'rgba(0,0,0,0.86)'); veil.addColorStop(1, 'rgba(0,0,0,0)');
+        bg.globalAlpha = 1; bg.globalCompositeOperation = 'destination-out'; bg.fillStyle = veil; bg.fillRect(0, 0, W, H); bg.globalCompositeOperation = 'source-over';
+      }
+    };
 
     const draw = (now) => {
       const { hot } = readSky();
       ctx.clearRect(0, 0, W, H);
-
-      ctx.fillStyle = ink;
-      const soft = 1 / (1 + exposure * 0.12);  // light spreads along the trail
-      for (const grain of DUST) {
-        const [x, y] = place(grain);
-        if (x > 0 && x < W && y > 0 && y < H) { ctx.globalAlpha = grain.b; dot(x, y, grain.s); }
-      }
-      // Scrolling leaves the shutter open: stars streak while you move and snap back when you stop.
-      if (exposure > 0.25) {
-        ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.setLineDash([]);
-        const arc = exposure * RAD;
-        const streak = (star) => {
-          const h = (turn + star.a) * RAD; const rr = star.r * scale;
-          if (rr * arc < 1) return;
-          const from = -Math.PI / 2 - h;
-          for (let k = 0; k < 3; k += 1) {
-            ctx.globalAlpha = star.b * [0.16, 0.24, 0.34][2 - k] * (0.5 + soft * 0.5);
-            ctx.lineWidth = star.s * 1.3;
-            ctx.beginPath(); ctx.arc(px, py, rr, from, from + arc * [1, 0.62, 0.3][k]); ctx.stroke();
-          }
-        };
-        FIELD.forEach(streak); DIPPERS.forEach(streak); PROJECTS.forEach((star) => streak({ ...star, b: 1, s: 1.3 }));
-      }
+      const key = `${Math.round(turn * 25)}|${Math.round(exposure * 5)}`;
+      if (key !== drawn) { drawn = key; paintBack(); }
+      ctx.globalAlpha = 1; ctx.drawImage(back, 0, 0, W, H);
       const tw = now / 1000;
-      for (const star of FIELD) {
-        const [x, y] = place(star);
-        if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
-        ctx.globalAlpha = star.b * (0.78 + 0.22 * Math.sin(tw * star.f + star.o));
-        disc(x, y, star.s);
-      }
-      for (const star of DIPPERS) { const [x, y] = place(star); ctx.globalAlpha = star.b; disc(x, y, star.s); }
 
       // A shooting star, now and then.
       if (now > meteorAt + 900) { meteorAt = now + 6000 + Math.random() * 9000; meteor = [W * (0.25 + Math.random() * 0.7), H * (0.08 + Math.random() * 0.3), Math.random() > 0.5 ? 1 : -1]; }
-      if (now > meteorAt && !still.matches) {
+      if (now > meteorAt && !time.still.matches) {
         const k = (now - meteorAt) / 900; const [mx, my, way] = meteor;
         const hx = mx + way * k * 330; const hy = my + k * 120;
         const tail = ctx.createLinearGradient(hx, hy, hx - way * 130, hy - 47);
@@ -190,7 +205,7 @@ export default function Sky() {
         const [x, y] = points[i];
         ctx.fillStyle = on || top ? blue : ink;
         const bright = lit && !on && !top ? 0.25 : 1;
-        const beat = still.matches ? 1 : 0.88 + 0.12 * Math.sin(tw * 1.1 + i * 2.4);
+        const beat = time.still.matches ? 1 : 0.88 + 0.12 * Math.sin(tw * 1.1 + i * 2.4);
         ctx.globalAlpha = 0.10 * bright; disc(x, y, star.s * (top ? 4.6 : 3.1) * beat);
         if (top || on || i % 4 === 0) {
           const ray = star.s * (top ? 6.5 : 4) * beat;
@@ -207,14 +222,14 @@ export default function Sky() {
       });
 
       // The pole star: rays of dots, breathing slowly. It is the only thing that stays put.
-      const breathe = still.matches ? 0 : Math.sin(now / 900) * 0.6;
+      const breathe = time.still.matches ? 0 : Math.sin(now / 900) * 0.6;
       ctx.fillStyle = ink; ctx.globalAlpha = 1;
       disc(px, py, 4.6);
       for (let d = 0; d < 8; d += 1) {
         const n = d % 2 ? 3 : 6;
         const ang = d * 45 * RAD;
         for (let k = 1; k <= n; k += 1) {
-          const far = 5 + k * (d % 2 ? 5 : 6.2) + (overPole || held ? k : 0);
+          const far = 5 + k * (d % 2 ? 5 : 6.2) + (overPole || exposure > 60 ? k : 0);
           ctx.globalAlpha = Math.max(0, Math.min(1, 1.15 - k / (n + 1 + breathe)));
           disc(px + Math.sin(ang) * far, py + Math.cos(ang) * far, Math.max(0.6, 2.5 - k * (d % 2 ? 0.5 : 0.3)));
         }
@@ -237,41 +252,34 @@ export default function Sky() {
       hover = best; overPole = pole;
       document.documentElement.style.cursor = best >= 0 || pole || onBear ? 'pointer' : '';
       if (best >= 0) setTip({ i: best, x: Math.min(points[best][0] + 16, W - 276), y: Math.min(points[best][1] + 16, H - 130) });
-      else if (pole && !held) setTip({ i: -1, x: Math.min(px - 130, W - 276), y: py + 56 });
+      else if (pole) setTip({ i: -1, x: Math.min(px - 130, W - 276), y: py + 56 });
       else setTip(null);
     };
 
-    const frame = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const y = window.scrollY;
-      push += Math.abs(y - scroll) * 0.035; push *= Math.exp(-dt * 3.4);
-      if (hover < 0) turn += TURN * dt;
-      turn += (y - scroll) * 0.02;
-      scroll = y;
-      const goal = (held ? LONG : REST) + Math.min(30, push);
-      exposure += (goal - exposure) * (1 - Math.exp(-dt * (held ? 2.4 : 6)));
+    const step = (now, dt) => {
+      const y = window.scrollY; const moved = y - scroll; scroll = y;
+      push += Math.abs(moved) * 0.035; push *= Math.exp(-dt * 3.4);
+      if (hover < 0) turn += TURN * Math.min(dt, 1);
+      turn += moved * 0.012;
+      const { open } = readSky();
+      const goal = (open ? LONG : REST) + Math.min(30, push);
+      exposure += (goal - exposure) * (1 - Math.exp(-dt * (open ? 1.5 : 5)));
+      if (Math.abs(goal - exposure) < 0.1) exposure = goal;
       draw(now);
       pick();
-      raf = requestAnimationFrame(frame);
+      return moved !== 0 || Math.abs(goal - exposure) > 0.3 || hover >= 0 || now > meteorAt;
     };
-    const paintStill = () => { exposure = held ? LONG : REST; draw(0); pick(); };
-    const start = () => {
-      cancelAnimationFrame(raf);
-      if (still.matches) paintStill();
-      else if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    };
+    const time = clock(step, covered);
 
     const inSky = (e) => !(e.target instanceof Element) || !e.target.closest('[data-solid], a, button, input');
-    const onMove = (e) => { mouse = e.pointerType !== 'touch' && inSky(e) ? [e.clientX, e.clientY] : null; if (still.matches) pick(); };
-    const onLeave = () => { mouse = null; if (still.matches) pick(); };
+    const onMove = (e) => { mouse = e.pointerType !== 'touch' && inSky(e) ? [e.clientX, e.clientY] : null; if (time.still.matches) pick(); };
+    const onLeave = () => { mouse = null; if (time.still.matches) pick(); };
     // The page moved under the pointer, so whatever it was over is out of date.
-    const onScroll = () => { mouse = null; if (still.matches) pick(); };
+    const onScroll = () => { mouse = null; if (time.still.matches) pick(); };
     const onClick = (e) => {
       if (!inSky(e) || String(window.getSelection())) return;
       mouse = [e.clientX, e.clientY]; pick();
-      if (overPole) { held = !held; setTip(null); window.dispatchEvent(new Event('bear-rear')); if (still.matches) paintStill(); return; }
-      if (onBear) { window.dispatchEvent(new Event('bear-rear')); return; }
+      if (overPole || onBear) { window.dispatchEvent(new Event('bear-rear')); time.wake(); return; }
       const it = items[hover];
       if (!it?.url) return;
       if (/^https?:/.test(it.url)) window.open(it.url, '_blank', 'noopener,noreferrer');
@@ -280,23 +288,23 @@ export default function Sky() {
     const onSky = () => {
       const next = readSky().lit;
       if (next !== lit) { lit = next; lines = lit ? constellation(lit) : []; }
-      if (still.matches) paintStill();
+      time.wake();
     };
-    const onSize = () => { size(); if (still.matches) paintStill(); };
-    const theme = new MutationObserver(() => { colours(); if (still.matches) paintStill(); });
+    const onSize = () => { size(); time.wake(); };
+    const theme = new MutationObserver(() => { colours(); time.wake(); });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    size(); colours(); onSky(); start();
+    size(); colours();
+    if (time.still.matches || window.location.pathname !== '/' || window.scrollY > 80) setSky({ open: true }, true);
+    onSky(); time.start();
     window.addEventListener('resize', onSize);
     window.addEventListener('pointermove', onMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('click', onClick);
     window.addEventListener('sky', onSky);
-    document.addEventListener('visibilitychange', start);
-    still.addEventListener('change', start);
     return () => {
-      cancelAnimationFrame(raf); theme.disconnect();
+      time.stop(); theme.disconnect();
       document.documentElement.style.cursor = '';
       window.removeEventListener('resize', onSize);
       window.removeEventListener('pointermove', onMove);
@@ -304,8 +312,6 @@ export default function Sky() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('click', onClick);
       window.removeEventListener('sky', onSky);
-      document.removeEventListener('visibilitychange', start);
-      still.removeEventListener('change', start);
     };
   }, [navigate]);
 
@@ -318,7 +324,7 @@ export default function Sky() {
           {it ? (
             <><b>{it.name}</b>{it.desc && <span>{it.desc}</span>}<em>{TYPE_NAME[it.type]}{it.created ? `, ${it.created.slice(0, 4)}` : ''}</em></>
           ) : (
-            <><b>Dhruva, the pole star</b><span>Click it.</span></>
+            <><b>Dhruva, the pole star</b><span>Click to open or close the shutter.</span></>
           )}
         </div>
       )}

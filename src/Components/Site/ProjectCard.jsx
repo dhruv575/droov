@@ -9,7 +9,7 @@ const host = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/[/?].*$/, '')
 const roomy = () => window.matchMedia('(hover: hover) and (min-width: 720px)').matches && !navigator.connection?.saveData;
 
 /** A project with the real thing inside it. A still shows first; the site loads once you stop on it. */
-export default function ProjectCard({ it, index, tech }) {
+export default function ProjectCard({ it, index, tech, big }) {
   const frame = useRef(null);
   const [scale, setScale] = useState(0.55);
   const [near, setNear] = useState(false);
@@ -44,11 +44,11 @@ export default function ProjectCard({ it, index, tech }) {
   const play = () => { setLive(true); setPlaying(true); };
 
   return (
-    <article className="pc" onPointerEnter={() => index >= 0 && setSky({ hot: index })} onPointerLeave={() => setSky({ hot: -1 })}>
+    <article className={`pc${big ? ' big' : ''}`} onPointerEnter={() => index >= 0 && setSky({ hot: index })} onPointerLeave={() => setSky({ hot: -1 })}>
       <div ref={frame} className={`pc-frame${playing ? ' playing' : ''}`}>
         {it.video
-          ? <video src={it.video} muted loop playsInline preload="metadata" controls={playing} ref={(v) => { if (v) { if (near) v.play().catch(() => {}); else v.pause(); } }} />
-          : <img src={`/shots/${slug(it.name)}.webp`} alt={`${it.name}, as it looks when you open it`} width="1280" height="800" loading="lazy" decoding="async" />}
+          ? <video src={it.video} muted loop playsInline preload={near ? 'auto' : 'none'} controls={playing} ref={(v) => { if (v) { if (near) v.play().catch(() => {}); else v.pause(); } }} />
+          : <img src={`/shots/${slug(it.name)}-640.webp`} srcSet={`/shots/${slug(it.name)}-640.webp 640w, /shots/${slug(it.name)}.webp 1280w`} sizes={big ? '(max-width: 760px) 92vw, 710px' : '(max-width: 720px) 92vw, 350px'} alt={`${it.name}, as it looks when you open it`} width="1280" height="800" loading="lazy" decoding="async" />}
         {live && (
           <iframe
             src={it.url} title={it.name} className={ready || playing ? 'ready' : ''} onLoad={() => setTimeout(() => setReady(true), 1400)}

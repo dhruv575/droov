@@ -1,0 +1,217 @@
+{
+  "best": [
+    "Cosign",
+    "MTS",
+    "Takeover",
+    "Frillion",
+    "Lineage",
+    "Stxcks",
+    "Search Every Exhibit",
+    "Uncertainty Labs",
+    "Odds on AI"
+  ],
+  "groups": [
+    {
+      "key": "products",
+      "title": "Products",
+      "items": [
+        {
+          "name": "Cosign",
+          "desc": "Building a professional reputation network: profiles and endorsements, company pages, jobs, feeds, messaging, and curated network maps.",
+          "url": "https://cosign.co/",
+          "still": true
+        },
+        {
+          "name": "MTS",
+          "desc": "The public web app and backend for MTS, a livestreamed news and talk show on X.",
+          "url": "https://www.mts.now/"
+        },
+        {
+          "name": "Stxcks",
+          "desc": "Goodreads for Substack: ratings and notes on what's worth reading.",
+          "url": "https://stxcks.cc/",
+          "year": "2026"
+        },
+        {
+          "name": "877UNMPLYD",
+          "desc": "Site and data platform for a live call-in show about unemployment.",
+          "url": "https://877unmplyd.com",
+          "year": "2026"
+        },
+        {
+          "name": "The Spread",
+          "desc": "A comprehensive prediction market news and analysis platform.",
+          "url": "https://thespread.news/",
+          "year": "2026"
+        },
+        {
+          "name": "Polygrapher",
+          "desc": "Newsletter automation tool built for Polymarket.",
+          "url": "/demos/polygrapher",
+          "video": "/videos/Polygrapher Demo.mp4"
+        },
+        {
+          "name": "Bridge",
+          "desc": "An open-source workspace for Signal groups on web, desktop and iOS",
+          "url": "https://bridge.rip",
+          "year": "2026",
+          "still": true
+        },
+        {
+          "name": "Indexr",
+          "desc": "Real-time searchable index of Polymarket markets and large trades.",
+          "url": "https://pmindexr.vercel.app/",
+          "year": "2026"
+        },
+        {
+          "name": "RushTracker",
+          "desc": "A rush management system for Greek life organizations.",
+          "url": "https://rushtracker-frontend.vercel.app/",
+          "year": "2026"
+        },
+        {
+          "name": "The Signal",
+          "desc": "Site for The Signal, a student collective at Penn",
+          "url": "https://www.thesign.al",
+          "year": "2024"
+        },
+        {
+          "name": "Wharton GRC",
+          "desc": "Site for the Wharton GRC",
+          "url": "https://grc-web.vercel.app",
+          "year": "2024"
+        }
+      ]
+    },
+    {
+      "key": "research",
+      "title": "Research and models",
+      "items": [
+        {
+          "name": "Takeover",
+          "desc": "Every Russell 3000 company scored on 13 takeover signals from SEC filings",
+          "url": "https://takeover.droov.info",
+          "year": "2026"
+        },
+        {
+          "name": "Uncertainty Labs",
+          "desc": "Bayesian state-space models that estimate what prices are actually worth under uncertainty, using microstructure — volume, spread, orderbook depth — to quantify observation noise.",
+          "url": "https://uncertainty-labs.com/brief?code=RLLP378D",
+          "year": "2026",
+          "still": true
+        },
+        {
+          "name": "oWALNUTS",
+          "desc": "The WALNUTS sampler (JMLR 2026), in Rust",
+          "url": "https://owalnuts-demo.vercel.app",
+          "year": "2026"
+        },
+        {
+          "name": "SafeChoices",
+          "desc": "Research on whether 'safe' prediction market bets (90%+ probability) can beat Treasury rates.",
+          "url": "https://droov-safechoicessimulation.hf.space/",
+          "year": "2025"
+        },
+        {
+          "name": "Mitosis Compass",
+          "desc": "Methods brief for a genomics hackathon",
+          "url": "https://mitosis-compass.droov.info",
+          "year": "2026"
+        },
+        {
+          "name": "CONDITIONAL",
+          "desc": "An AI-native prediction market platform built on the thesis that information buyers, not bettors, should subsidize liquidity — and that prices must stay private, since public signals are worthless to sophisticated buyers.",
+          "url": "https://forecast.conditional-markets.com/viz?code=XDMLWHH3J",
+          "year": "2026"
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "title": "Data stories",
+      "items": [
+        {
+          "name": "Lineage",
+          "desc": "The family tree of AI labs: who left where to start what.",
+          "url": "https://lineage.droov.info/"
+        },
+        {
+          "name": "Search Every Exhibit",
+          "desc": "An MTS drop offering semantic search across all 199 trial-admitted exhibits in OpenAI v.",
+          "url": "https://evidence.mts.now/"
+        },
+        {
+          "name": "Follow the $",
+          "desc": "Funding network of the AI catastrophic-risk world, 2022–2026",
+          "url": "https://follow.droov.info",
+          "year": "2026"
+        },
+        {
+          "name": "Inside the UFO Release",
+          "desc": "An MTS drop over war.gov's first UFO/UAP release: 161 declassified records from the FBI, NASA, and the Departments of War and State, geocoded onto an interactive globe and indexed for full-text search.",
+          "url": "https://ufo.mts.now/"
+        },
+        {
+          "name": "How the Smart Money Reads AI",
+          "desc": "An MTS drop built on every 13F-HR filing since mid-2023 from 45 curated funds, joined to Form 4 insider flow and adjusted-close prices, surfacing rotation and consensus calls quarter by quarter.",
+          "url": "https://drops.mts.now/funds/"
+        },
+        {
+          "name": "Inside the AI Grey Market",
+          "desc": "An MTS drop tracing 1,000 ex-employee shares through three layers of SPVs to 47 retail-accredited LPs at a 39 percent cumulative premium — nine self-paced steps ending at the announcement that voided every unauthorized secondary transfer.",
+          "url": "https://drops.mts.now/secondaries/"
+        },
+        {
+          "name": "Why AI's Water Problem Is Overblown",
+          "desc": "An MTS drop auditing the viral \"500 mL per query\" figure, which conflated per-conversation with per-prompt on stale 2022 hardware.",
+          "url": "https://drops.mts.now/water/"
+        },
+        {
+          "name": "Margin",
+          "desc": "An explainer on how margin works",
+          "url": "https://margin-khaki.vercel.app",
+          "year": "2026"
+        }
+      ]
+    },
+    {
+      "key": "play",
+      "title": "Games",
+      "items": [
+        {
+          "name": "Frillion",
+          "desc": "A daily football game: seven prompts, and the deeper the cut, the more goals you score.",
+          "url": "https://frillion.droov.info/"
+        },
+        {
+          "name": "Odds on AI",
+          "desc": "Play-money odds on where frontier AI goes next.",
+          "url": "https://oddsonai.droov.info/"
+        },
+        {
+          "name": "AI Futures",
+          "desc": "A research-based branching story game about the future of AI",
+          "url": "https://futures.droov.info",
+          "year": "2026"
+        },
+        {
+          "name": "Depth Chart",
+          "desc": "A football memory game: name the starting eleven.",
+          "url": "https://depthchart.droov.info/"
+        },
+        {
+          "name": "Poker for 2",
+          "desc": "Heads-up poker in the browser",
+          "url": "https://pokerfor2-webui.vercel.app",
+          "year": "2026"
+        },
+        {
+          "name": "Traffic sim",
+          "desc": "An intersection before and after safety measures",
+          "url": "https://trafficsim.vercel.app",
+          "year": "2025"
+        }
+      ]
+    }
+  ]
+}

@@ -29,3 +29,4 @@ yarn-error.log*
 
 # guide project (separate repos)
 /guide
+dist-ssr

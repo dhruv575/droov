@@ -8,25 +8,6 @@
       "url": "https://cosign.co/",
       "created": null,
       "size": null,
-      "flagship": true,
-      "still": true
-    },
-    {
-      "name": "Takeover",
-      "desc": "Every Russell 3000 company scored on 13 takeover signals from SEC filings",
-      "type": "data",
-      "url": "https://takeover.droov.info",
-      "created": "2026-11-02",
-      "size": 751,
-      "flagship": true
-    },
-    {
-      "name": "Frillion",
-      "desc": "A daily football game: seven prompts, and the deeper the cut, the more goals you score.",
-      "type": "play",
-      "url": "https://frillion.droov.info/",
-      "created": null,
-      "size": null,
       "flagship": true
     },
     {
@@ -39,61 +20,6 @@
       "flagship": true
     },
     {
-      "name": "Lineage",
-      "desc": "The family tree of AI labs: who left where to start what.",
-      "type": "data",
-      "url": "https://lineage.droov.info/",
-      "created": null,
-      "size": null,
-      "flagship": true
-    },
-    {
-      "name": "Search Every Exhibit",
-      "desc": "An MTS drop offering semantic search across all 199 trial-admitted exhibits in OpenAI v.",
-      "type": "data",
-      "url": "https://evidence.mts.now/",
-      "created": null,
-      "size": null,
-      "flagship": true
-    },
-    {
-      "name": "Odds on AI",
-      "desc": "Play-money odds on where frontier AI goes next.",
-      "type": "markets",
-      "url": "https://oddsonai.droov.info/",
-      "created": null,
-      "size": null,
-      "flagship": true
-    },
-    {
-      "name": "AI Futures",
-      "desc": "A research-based branching story game about the future of AI",
-      "type": "play",
-      "url": "https://futures.droov.info",
-      "created": "2026-10-12",
-      "size": 2989,
-      "flagship": true
-    },
-    {
-      "name": "Depth Chart",
-      "desc": "A football memory game: name the starting eleven.",
-      "type": "play",
-      "url": "https://depthchart.droov.info/",
-      "created": null,
-      "size": null,
-      "flagship": true
-    },
-    {
-      "name": "Uncertainty Labs",
-      "desc": "Bayesian state-space models that estimate what prices are actually worth under uncertainty, using microstructure — volume, spread, orderbook depth — to quantify observation noise.",
-      "type": "markets",
-      "url": "https://uncertainty-labs.com/brief?code=RLLP378D",
-      "created": "2026-04-07",
-      "size": null,
-      "flagship": true,
-      "still": true
-    },
-    {
       "name": "877UNMPLYD",
       "desc": "Site and data platform for a live call-in show about unemployment.",
       "type": "data",
@@ -103,29 +29,11 @@
       "flagship": true
     },
     {
-      "name": "Inside the UFO Release",
-      "desc": "An MTS drop over war.gov's first UFO/UAP release: 161 declassified records from the FBI, NASA, and the Departments of War and State, geocoded onto an interactive globe and indexed for full-text search.",
-      "type": "data",
-      "url": "https://ufo.mts.now/",
-      "created": null,
-      "size": null,
-      "flagship": true
-    },
-    {
-      "name": "Follow the $",
-      "desc": "Funding network of the AI catastrophic-risk world, 2022–2026",
-      "type": "data",
-      "url": "https://follow.droov.info",
-      "created": "2026-09-03",
-      "size": 359,
-      "flagship": true
-    },
-    {
-      "name": "The Spread",
-      "desc": "A comprehensive prediction market news and analysis platform.",
+      "name": "Uncertainty Labs",
+      "desc": "Bayesian state-space models that estimate what prices are actually worth under uncertainty, using microstructure — volume, spread, orderbook depth — to quantify observation noise.",
       "type": "markets",
-      "url": "https://thespread.news/",
-      "created": "2026-02-14",
+      "url": "https://uncertainty-labs.com/brief?code=RLLP378D",
+      "created": "2026-04-07",
       "size": null,
       "flagship": true
     },
@@ -139,14 +47,22 @@
       "flagship": true
     },
     {
+      "name": "The Spread",
+      "desc": "A comprehensive prediction market news and analysis platform.",
+      "type": "markets",
+      "url": "https://thespread.news/",
+      "created": "2026-02-14",
+      "size": null,
+      "flagship": true
+    },
+    {
       "name": "Polygrapher",
       "desc": "Newsletter automation tool built for Polymarket.",
       "type": "markets",
       "url": "/demos/polygrapher",
       "created": null,
       "size": null,
-      "flagship": true,
-      "video": "/videos/Polygrapher Demo.mp4"
+      "flagship": true
     },
     {
       "name": "Indexr",
@@ -170,9 +86,27 @@
       "name": "RushTracker",
       "desc": "A rush management system for Greek life organizations.",
       "type": "products",
-      "url": "https://rushtracker-frontend.vercel.app/",
+      "url": "https://github.com/dhruv575/rushtracker-frontend",
       "created": "2026-10-11",
       "size": 13924,
+      "flagship": true
+    },
+    {
+      "name": "Inside the UFO Release",
+      "desc": "An MTS drop over war.gov's first UFO/UAP release: 161 declassified records from the FBI, NASA, and the Departments of War and State, geocoded onto an interactive globe and indexed for full-text search.",
+      "type": "data",
+      "url": "https://ufo.mts.now/",
+      "created": null,
+      "size": null,
+      "flagship": true
+    },
+    {
+      "name": "Search Every Exhibit",
+      "desc": "An MTS drop offering semantic search across all 199 trial-admitted exhibits in OpenAI v.",
+      "type": "data",
+      "url": "https://evidence.mts.now/",
+      "created": null,
+      "size": null,
       "flagship": true
     },
     {
@@ -218,8 +152,7 @@
       "url": "https://bridge.rip",
       "created": "2026-11-24",
       "size": 3773,
-      "flagship": true,
-      "still": true
+      "flagship": true
     },
     {
       "name": "business.thedp.com",
@@ -285,6 +218,15 @@
       "flagship": false
     },
     {
+      "name": "Follow the $",
+      "desc": "Funding network of the AI catastrophic-risk world, 2022–2026",
+      "type": "data",
+      "url": "https://follow.droov.info",
+      "created": "2026-09-03",
+      "size": 359,
+      "flagship": true
+    },
+    {
       "name": "fulfill",
       "desc": "",
       "type": "products",
@@ -310,6 +252,15 @@
       "created": "2025-04-19",
       "size": 459,
       "flagship": false
+    },
+    {
+      "name": "AI Futures",
+      "desc": "A research-based branching story game about the future of AI",
+      "type": "play",
+      "url": "https://futures.droov.info",
+      "created": "2026-10-12",
+      "size": 2989,
+      "flagship": true
     },
     {
       "name": "Wharton GRC",
@@ -490,6 +441,15 @@
       "created": "2024-12-31",
       "size": 192,
       "flagship": false
+    },
+    {
+      "name": "Takeover",
+      "desc": "Every Russell 3000 company scored on 13 takeover signals from SEC filings",
+      "type": "data",
+      "url": "https://takeover.droov.info",
+      "created": "2026-11-02",
+      "size": 751,
+      "flagship": true
     },
     {
       "name": "The Signal",

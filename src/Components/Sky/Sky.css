@@ -6,4 +6,5 @@
 .sky-tip em { display: block; margin-top: 4px; font-style: normal; color: var(--muted); }
 
 /* caret-color carries the page colour to the shader. */
-.sky.bear { caret-color: var(--bg); }
+.sky.bear { caret-color: var(--bg); opacity: 0; transition: opacity 0.5s; }
+.sky.bear.ready { opacity: 1; }

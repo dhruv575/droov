@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { CONES, STRIDE_LENGTH, pose } from './bearPose';
 import { MARCH, STROKES, VERT } from './bearShaders';
+import { clock, covered } from './clock';
 import { place } from './layout';
 import { readSky, setSky } from './skyStore';
 
@@ -10,16 +11,19 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const DIST = 6.5;
 const ENTER = -1.8;  // where it walks in from
 
-function program(gl, frag) {
+/** Compiles off the main thread where the browser can, so the page never stutters for it. */
+async function program(gl, frag) {
   const pr = gl.createProgram();
-  [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]].forEach(([type, src]) => {
+  const shaders = [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]].map(([type, src]) => {
     const sh = gl.createShader(type);
-    gl.shaderSource(sh, src); gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
-    gl.attachShader(pr, sh);
+    gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh);
+    return sh;
   });
   gl.bindAttribLocation(pr, 0, 'p');
   gl.linkProgram(pr);
+  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  while (ext && !gl.isContextLost() && !gl.getProgramParameter(pr, ext.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(shaders.map((sh) => gl.getShaderInfoLog(sh)).join('\n'));
   const at = {};
   return { pr, u: (name) => (name in at ? at[name] : (at[name] = gl.getUniformLocation(pr, name))) };
 }
@@ -34,10 +38,9 @@ export default function Bear() {
 
   useEffect(() => {
     const el = ref.current;
-    const gl = el.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
+    const gl = el.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
     if (!gl) return undefined;  // the sky still works without it
-    let march; let strokes;
-    try { march = program(gl, MARCH); strokes = program(gl, STROKES); } catch (err) { console.error(err); return undefined; }
+    let march; let strokes; let gone = false;
 
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -47,26 +50,25 @@ export default function Bear() {
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     const A = new Float32Array(CONES * 4); const B = new Float32Array(CONES * 4);
     let L; let cols; let rows; let dpr; let colours;
     const now0 = performance.now();
     const top = window.scrollY < 80;
-    let at = still.matches || !top || !place().home() ? 0 : ENTER;
+    let at = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !top || !place().home() ? 0 : ENTER;
     let walk = 0.12; let gait = at ? 1 : 0; let time = 0; let glow = 0;
-    let rear = 0; let sit = 0; let lie = 0; let upUntil = 0;
+    let rear = 0; let sit = 0; let lie = 0; let upUntil = 0; let upright = true; let detail = 0; let slow = 0; let frames = 0;
     let yaw = -0.4; let pitch = -0.05; let turn = null;
     let scroll = window.scrollY; let pace = 0; let movedAt = now0; let starUntil = 0; let nextStar = Infinity;
     let blinkAt = now0 + 3000;
     let mouse = null; let mouseAt = -1e9; let headAt = [0, 0];
-    let last = now0; let raf = 0;
+    let lastDraw = now0;
 
     const paint = () => {
       const css = getComputedStyle(el);
       colours = { ink: rgb(css.color), blue: rgb(css.outlineColor), bg: rgb(css.caretColor), light: document.documentElement.dataset.theme === 'light' };
     };
     const size = () => {
-      L = place(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      L = place(); L.cell *= 1 + detail * 0.22; dpr = Math.min(window.devicePixelRatio || 1, [2, 1.5, 1][detail]);
       el.width = L.W * dpr; el.height = L.H * dpr;
       cols = Math.ceil(L.W / L.cell); rows = Math.ceil(L.H / L.cell);
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -87,8 +89,8 @@ export default function Bear() {
       time += dt;
 
       // Legs. Scrolling sets the pace; so does walking in.
-      const wantsUp = now < upUntil;
       const entering = at < 0;
+      const wantsUp = !entering && (now < upUntil || (upright && L.home() && y < L.H * 0.12));
       pace = to(pace, entering ? 1.05 : clamp((moved / Math.max(dt, 0.008)) * 0.0016, 0, 1.25), moved || entering ? 7 : 3.2);
       const wantsWalk = entering || (!wantsUp && !atEnd && pace > 0.05);
       const settled = 1 - Math.max(sit, lie, rear);
@@ -97,12 +99,13 @@ export default function Bear() {
       walk += rate * dt;
       if (entering) {
         at = Math.min(0, at + rate * STRIDE_LENGTH * dt);
-        if (at > -0.02) { at = 0; movedAt = now; starUntil = now + 3000; nextStar = now + 16000; }
+        if (at > -0.02) { at = 0; movedAt = now; nextStar = now + 16000; }
       }
       // Rest. It sits once you've stopped to read, and sleeps when there's no more page.
       const reading = down > 0.6 && quiet > 900 && !entering;
       const bedtime = atEnd && !wantsUp && !entering && quiet > 500;
-      rear = to(rear, wantsUp ? 1 : 0, 2.8);
+      rear = to(rear, wantsUp ? 1 : 0, wantsUp ? 1.9 : 3.4);
+      if (wantsUp && !readSky().open) setSky({ open: true });
       lie = to(lie, bedtime ? 1 : 0, atEnd ? 1.3 : 3.5);
       sit = to(sit, reading && !atEnd && !wantsUp ? 1 : 0, reading ? 1.9 : 5);
       glow = to(glow, wantsUp || now < starUntil ? 1 : 0.42, 1.4);
@@ -132,7 +135,7 @@ export default function Bear() {
       const { look } = readSky();
       if (now > nextStar) { starUntil = now + 2600; nextStar = now + 15000; }
       let want;
-      if (wantsUp) want = [0.1, 0.42];
+      if (wantsUp) want = mouse && now - mouseAt < 2500 ? lookAt(mouse).map((v, i) => (i ? Math.max(v, -0.15) : v * 0.8)) : [turn * 0.25 + Math.sin(time * 0.4) * 0.12, 0.40 + Math.sin(time * 0.55) * 0.04];
       else if (bedtime) want = [-0.22, -0.16];
       else if (entering) want = [Math.sin(time * 1.1) * 0.12, -0.08];
       else if (now < starUntil) want = [clamp(turn * 0.35, -1, 1), 0.52];
@@ -181,39 +184,46 @@ export default function Bear() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    const frame = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const step = (now, dt) => {
+      if (!march) return true;  // still compiling
+      // If this machine can't keep up, draw a little coarser until it can.
+      const gap = now - lastDraw; lastDraw = now;
+      if (gap < 200 && moving) { slow += gap > 26 ? 1 : 0; frames += 1; }
+      if (frames >= 45) { if (slow > 24 && detail < 2) { detail += 1; size(); } frames = 0; slow = 0; }
       draw(now, dt);
-      raf = requestAnimationFrame(frame);
+      moving = at < 0 || gait > 0.05 || pace > 0.05 || now - movedAt < 1200 || now - mouseAt < 1500
+        || Math.abs(rear - Math.round(rear)) > 0.01 || Math.abs(sit - Math.round(sit)) > 0.01 || Math.abs(lie - Math.round(lie)) > 0.01 || now > blinkAt;
+      return moving;
     };
-    const settle = () => { draw(performance.now(), 10); };
-    const start = () => {
-      cancelAnimationFrame(raf);
-      if (still.matches) settle();
-      else if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    };
+    let moving = true;
+    const time0 = clock(step, () => !march || covered());
+
     const onMove = (e) => { if (e.pointerType !== 'touch') { mouse = [e.clientX, e.clientY]; mouseAt = performance.now(); } };
-    const onRear = () => { at = 0; upUntil = performance.now() + 4200; };
-    const onSize = () => { size(); if (still.matches) settle(); };
-    const onScroll = () => { if (still.matches) settle(); };
-    const theme = new MutationObserver(() => { paint(); if (still.matches) settle(); });
+    const onRear = () => {
+      at = 0; time0.wake();
+      if (L.home() && window.scrollY < L.H * 0.12) { upright = !upright; setSky({ open: upright }); }
+      else upUntil = performance.now() + 4200;
+    };
+    const onSize = () => { size(); time0.wake(); };
+    const onScroll = () => { time0.wake(); };
+    const theme = new MutationObserver(() => { paint(); time0.wake(); });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    size(); paint(); start();
+    size(); paint();
+    Promise.all([program(gl, MARCH), program(gl, STROKES)]).then(([a, b]) => {
+      if (gone) return;
+      march = a; strokes = b; el.classList.add('ready'); time0.start();
+    }).catch((err) => console.error(err));
     window.addEventListener('resize', onSize);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('bear-rear', onRear);
-    document.addEventListener('visibilitychange', start);
-    still.addEventListener('change', start);
     return () => {
-      cancelAnimationFrame(raf); theme.disconnect(); setSky({ bear: null }, true);
+      gone = true; time0.stop(); theme.disconnect(); setSky({ bear: null }, true);
       window.removeEventListener('resize', onSize);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('bear-rear', onRear);
-      document.removeEventListener('visibilitychange', start);
-      still.removeEventListener('change', start);
     };
   }, []);
 

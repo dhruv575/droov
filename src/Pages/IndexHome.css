@@ -1,4 +1,4 @@
-.home-hero { max-width: 480px; min-height: calc(100vh - 110px); padding: 48px 0 64px; box-sizing: border-box; }
+.home-hero { max-width: 480px; min-height: calc(100svh - 110px); padding: 48px 0 64px; box-sizing: border-box; }
 .home-hero h1 { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 500; letter-spacing: -0.025em; }
 .home-hero p { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--soft); }
 .home-hero p a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -8,7 +8,7 @@
 .home-card h2 { margin: 0 0 18px; font-size: 20px; font-weight: 500; }
 
 .home-ask { display: flex; gap: 8px; }
-.home-ask input { flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; background: var(--fill); color: var(--ink); font: 15px Geist, sans-serif; outline: none; }
+.home-ask input { flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; background: var(--fill); color: var(--ink); font: 16px Geist, Geist-fallback, sans-serif; outline: none; }
 .home-ask input::placeholder { color: var(--muted); opacity: 1; }
 .home-ask input:focus { border-color: var(--link); }
 .home-ask button:disabled { opacity: 0.4; cursor: default; }
@@ -45,6 +45,9 @@ h2 + .home-row, .home-row:first-child { border-top: 0; }
   .home-hero { max-width: none; min-height: 0; padding: 430px 0 28px; }
 }
 @media (max-width: 720px) {
+  .home-ask input { height: 44px; }
+  .home-pills button { height: 44px; padding: 0 14px; }
+  .site .home-more { min-height: 44px; line-height: 36px; }
   .home-card { padding: 20px 16px; }
   .home-row, .home-row.two { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
   .home-row span { grid-column: 1 / -1; grid-row: 2; }

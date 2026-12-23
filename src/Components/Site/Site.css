@@ -1,6 +1,6 @@
-.site { position: relative; z-index: 1; min-height: 100vh; }
+.site { position: relative; z-index: 1; min-height: 100svh; }
 .site a { color: inherit; text-decoration: none; }
-.site-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--bg); }
+.site-top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--bg); padding-top: env(safe-area-inset-top); }
 .site-top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1140px; height: 64px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
 .site-name { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; letter-spacing: -0.015em; white-space: nowrap; }
 .site-top nav { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); }
@@ -57,7 +57,7 @@
 .site-meta { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .site-figure { width: 100%; border-radius: var(--radius); margin: 28px 0; display: block; }
 .site-main iframe { color-scheme: light; background: #fff; border-radius: var(--radius); }
-.site a.site-button, .site-button { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--bg); font: 500 14px Geist, sans-serif; cursor: pointer; }
+.site a.site-button, .site-button { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--bg); font: 500 14px Geist, Geist-fallback, sans-serif; cursor: pointer; }
 .site a.site-button.quiet, .site-button.quiet { border-color: var(--line-strong); background: var(--bg); color: var(--ink); }
 .site-button:hover { opacity: 0.9; }
 
@@ -65,7 +65,13 @@
   .site-top-in { padding: 0 16px; gap: 8px; }
   .site-name span { display: none; }
   .site-top nav { gap: 0; }
-  .site-top nav a { padding: 6px 9px; }
+  .site-top nav a { display: grid; place-items: center; min-height: 44px; padding: 0 9px; }
+  .site-theme { width: 44px; height: 44px; margin: 0 -10px 0 -4px; }
+  .site-name { min-width: 44px; min-height: 44px; }
+  .site-top nav a.active { background: none; }
+  .site a.site-button, .site button.site-button { min-height: 44px; }
+  .site-foot a { display: grid; place-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; }
+  .site-inner { padding-bottom: calc(40px + env(safe-area-inset-bottom)) !important; }
   .site-inner { padding: 16px 16px 40px; }
   .site-main.page { padding: 24px 20px 28px; }
   .site-head h1 { font-size: 28px; }

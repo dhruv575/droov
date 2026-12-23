@@ -1,0 +1,9 @@
+# Dhruv Gupta
+
+> Dhruv Gupta builds Cosign at a16z and studies artificial intelligence at the University of Pennsylvania (class of 2027).
+
+- [Projects](https://www.droov.info/projects): products, research, data stories and games, embedded live
+- [Resume](https://www.droov.info/resume): work history, with a [PDF](https://www.droov.info/ResumeDhruvGupta.pdf)
+- [Writing](https://www.droov.info/chats): essays and prediction-market research
+- [Updates](https://www.droov.info/updates): quarterly notes
+- [Guide to Getting Technical](https://guide.droov.info): how to build and ship a first project

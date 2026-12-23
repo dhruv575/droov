@@ -13,11 +13,13 @@ export default function ChatPage() {
   const isResearch = useLocation().pathname.startsWith('/research/');
   const item = (isResearch ? researchData : chatsData)
     .find((c) => (c.chatTitle || c.title).replace(/\s+/g, '-').toLowerCase() === title);
-  const [md, setMd] = useState('');
+  const [md, setMd] = useState(() => globalThis.__TEXT__?.[item?.file] || '');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (item?.file) fetch(item.file).then((r) => r.text()).then(setMd).catch(() => setMd(''));
+    const ready = globalThis.__TEXT__?.[item?.file];
+    if (ready) setMd(ready);
+    else if (item?.file) fetch(item.file).then((r) => r.text()).then(setMd).catch(() => setMd(''));
   }, [item]);
 
   const heading = item ? item.title.split(/<br\s*\/?>|\n/i).join(' ') : '';

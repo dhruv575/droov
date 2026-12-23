@@ -2,21 +2,18 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Shell from '../Components/Site/Shell';
 import ProjectCard from '../Components/Site/ProjectCard';
-import { items, TYPES, TYPE_NAME } from '../Components/Sky/projects';
+import { BEST, items, TYPES, TYPE_NAME } from '../Components/Sky/projects';
 import { setSky } from '../Components/Sky/skyStore';
-import { aiSearch } from '../lib/aiSearch';
 import career from '../Data/career.json';
 import writing from '../Data/writing.json';
 import updatesData from '../Data/updates.json';
 import './IndexHome.css';
 
 const SYN = {
-  prediction: 'markets', market: 'markets', markets: 'markets', polymarket: 'markets', forecast: 'markets', forecasting: 'markets', trading: 'markets',
-  game: 'play', games: 'play', play: 'play', fun: 'play',
-  data: 'data', story: 'data', stories: 'data', journalism: 'data', drops: 'data', research: 'data',
+  game: 'play', games: 'play', play: 'play', fun: 'play', data: 'data', story: 'data', stories: 'data', journalism: 'data', drops: 'data',
+  research: 'research', model: 'research', models: 'research', quant: 'research',
   product: 'products', products: 'products', app: 'products', apps: 'products', tool: 'products', tools: 'products',
 };
-const FIRST = 9;
 const norm = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
 const external = (u) => /^https?:/.test(u || '');
 
@@ -42,7 +39,6 @@ const Go = ({ href, children, ...rest }) => (external(href)
 export default function IndexHome() {
   const [type, setType] = useState(null);
   const [q, setQ] = useState('');
-  const [all, setAll] = useState(false);
   const [ai, setAi] = useState({ status: 'idle', answer: '', urls: null });
   const abort = useRef(null);
 
@@ -57,10 +53,9 @@ export default function IndexHome() {
   useEffect(() => { setSky({ lit }); }, [lit]);
   useEffect(() => () => { abort.current?.abort(); setSky({ lit: null, hot: -1, look: null }); }, []);
 
-  const found = items.map((it, i) => ({ it, i })).filter(({ it, i }) => (lit ? lit[i] : true));
-  const rows = all ? found : found.slice(0, FIRST);
+  const found = lit ? items.map((_, i) => i).filter((i) => lit[i]) : BEST;
 
-  const typed = (next) => { setQ(next); setType(null); setAll(false); if (ai.status !== 'idle') { abort.current?.abort(); setAi({ status: 'idle', answer: '', urls: null }); } };
+  const typed = (next) => { setQ(next); setType(null); if (ai.status !== 'idle') { abort.current?.abort(); setAi({ status: 'idle', answer: '', urls: null }); } };
   const ask = async () => {
     const query = q.trim();
     if (query.length < 3) return;
@@ -69,6 +64,7 @@ export default function IndexHome() {
     abort.current = ctrl;
     setAi({ status: 'loading', answer: '', urls: null });
     try {
+      const { aiSearch } = await import('../lib/aiSearch');
       const res = await aiSearch(query, { signal: ctrl.signal });
       if (!ctrl.signal.aborted) setAi({ status: 'done', answer: res.answer, urls: new Set(res.results.map((r) => norm(r.item.href))) });
     } catch {
@@ -103,7 +99,7 @@ export default function IndexHome() {
         <div className="home-pills" role="group" aria-label="Show one type of project">
           {[null, ...TYPES].map((t) => (
             <button key={t || 'all'} type="button" aria-pressed={!q && type === t} onClick={() => { typed(''); setType(t); }}>
-              {t ? TYPE_NAME[t] : 'All'}{t && <i>{items.filter((it) => it.type === t).length}</i>}
+              {t ? TYPE_NAME[t] : 'Best'}{t && <i>{items.filter((it) => it.type === t).length}</i>}
             </button>
           ))}
         </div>
@@ -112,10 +108,10 @@ export default function IndexHome() {
           {ai.status === 'error' && <p className="home-answer">Ask isn't available right now. These are keyword matches.</p>}
           {!found.length && <p className="home-answer">No projects match “{q}”.</p>}
         </div>
-        <div className={`pc-grid${lit ? '' : ' lead'}`}>
-          {rows.map(({ it, i }) => <ProjectCard key={it.name} it={it} index={i} />)}
+        <div className="pc-grid">
+          {found.map((i, k) => <ProjectCard key={items[i].name} it={items[i]} index={i} big={!lit && k < 3} />)}
         </div>
-        {found.length > FIRST && <button type="button" className="home-more" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${found.length}`}</button>}
+        <Link className="home-more" to="/projects">All {items.length} projects</Link>
       </section>
 
       <section className="home-card" data-solid>

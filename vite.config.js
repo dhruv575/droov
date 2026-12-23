@@ -49,12 +49,25 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), searchApiDevServer(env)],
+    define: { __BUILD__: JSON.stringify(Date.now().toString(36)) },
+    // Preact does what this site needs from React in a tenth of the code.
+    resolve: {
+      alias: [
+        { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
+        { find: /^react\/jsx-(dev-)?runtime$/, replacement: 'preact/jsx-runtime' },
+        { find: /^react(-dom)?$/, replacement: 'preact/compat' }
+      ],
+      dedupe: ['preact']
+    },
+    ssr: { noExternal: true },
     server: {
       port: 3000,
-      open: true
+      open: false
     },
     build: {
-      outDir: 'dist'
+      outDir: 'dist',
+      target: 'es2022',
+      modulePreload: { polyfill: false }
     }
   };
 });

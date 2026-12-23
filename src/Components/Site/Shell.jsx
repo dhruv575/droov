@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import './Site.css';
 
@@ -10,6 +10,10 @@ export const SOCIALS = [
   { name: 'Substack', href: 'https://substack.com/@droovg' },
   { name: 'Email', href: 'mailto:dhruv575@gmail.com' },
 ];
+
+const NAV = [['/projects', 'Projects'], ['/updates', 'Updates'], ['/chats', 'Writing'], ['/resume', 'Resume']];
+// Fetch a page's code as soon as someone reaches for its link.
+const warm = (to) => { import('../../App').then((m) => m.preload(to)); };
 
 /** The pole star, drawn in the same dots as the one in the sky. */
 function Mark() {
@@ -43,10 +47,7 @@ export default function Shell({ children, bare = false }) {
         <div className="site-top-in">
           <Link to="/" className="site-name" aria-label="Dhruv Gupta, home"><Mark /><span>Dhruv Gupta</span></Link>
           <nav>
-            <NavLink to="/projects">Projects</NavLink>
-            <NavLink to="/updates">Updates</NavLink>
-            <NavLink to="/chats">Writing</NavLink>
-            <NavLink to="/resume">Resume</NavLink>
+            {NAV.map(([to, name]) => <NavLink key={to} to={to} onPointerEnter={() => warm(to)} onFocus={() => warm(to)}>{name}</NavLink>)}
             <ThemeButton />
           </nav>
         </div>
@@ -65,7 +66,6 @@ export default function Shell({ children, bare = false }) {
 
 /** A page heading: a title and an optional one-line description. */
 export function PageHead({ title, children }) {
-  useEffect(() => { document.title = `${title} · Dhruv Gupta`; }, [title]);
   return (
     <div className="site-head">
       <h1>{title}</h1>
