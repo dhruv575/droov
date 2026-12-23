@@ -77,10 +77,6 @@ export default function IndexHome() {
     <Shell bare>
       <section className="home-hero">
         <h1>Dhruv Gupta</h1>
-        <div className="home-actions">
-          <Link className="site-button" to="/resume">Resume</Link>
-          <a className="site-button quiet" href="https://x.com/droovg" target="_blank" rel="noreferrer">Follow on X</a>
-        </div>
         <p>
           I'm building <a href="https://cosign.co/" target="_blank" rel="noreferrer">Cosign</a> at a16z and studying artificial
           intelligence at Penn. Before this I made things at Jane Street, MTS and Polymarket.
