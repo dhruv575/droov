@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.droov.info/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/projects</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/updates</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/chats</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/resume</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/demos</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/newsletter</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/updates/q1-2026</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/chats/word-hunt-solver</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/chats/ml-for-music</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/research/polyvideo</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/research/polycorr</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/preview/are-quant-firms-unethical</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/preview/be-audacious</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/preview/artistic-monetization</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://www.droov.info/demos/polygrapher</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.droov.info/</loc></url>
+  <url><loc>https://www.droov.info/projects</loc></url>
+  <url><loc>https://www.droov.info/resume</loc></url>
+  <url><loc>https://www.droov.info/chats</loc></url>
+  <url><loc>https://www.droov.info/updates</loc></url>
+  <url><loc>https://www.droov.info/demos</loc></url>
+  <url><loc>https://www.droov.info/preview/are-quant-firms-unethical</loc></url>
+  <url><loc>https://www.droov.info/preview/be-audacious</loc></url>
+  <url><loc>https://www.droov.info/preview/artistic-monetization</loc></url>
+  <url><loc>https://www.droov.info/updates/q1-2026</loc><lastmod>2026-03-01</lastmod></url>
+  <url><loc>https://www.droov.info/chats/word-hunt-solver</loc><lastmod>2024-07-08</lastmod></url>
+  <url><loc>https://www.droov.info/chats/ml-for-music</loc><lastmod>2024-07-09</lastmod></url>
+  <url><loc>https://www.droov.info/research/polyvideo</loc><lastmod>2025-11-01</lastmod></url>
+  <url><loc>https://www.droov.info/research/polycorr</loc><lastmod>2025-11-08</lastmod></url>
+  <url><loc>https://www.droov.info/demos/polygrapher</loc></url>
 </urlset>

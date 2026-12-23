@@ -1,31 +1,21 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Shell, { PageHead } from '../Components/Site/Shell';
 import updatesData from '../Data/updates.json';
 
+/** Updates are written as emails. Keep the body, and leave the page's own title as its only h1. */
+const inner = (html) => (/<body[^>]*>([\s\S]*)<\/body>/i.exec(html)?.[1] || html)
+  .replace(/<!--[\s\S]*?-->/g, '').replace(/<(\/?)h1\b/gi, '<$1h2').replace(/<img /gi, '<img loading="lazy" ');
+
 export default function UpdatePage() {
   const { title } = useParams();
   const update = updatesData.find((u) => u.title.replace(/\s+/g, '-').toLowerCase() === title);
-  const [html, setHtml] = useState('');
-  const frame = useRef(null);
+  const [html, setHtml] = useState(() => globalThis.__TEXT__?.[update?.file] || '');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (update?.file) fetch(update.file).then((r) => r.text()).then(setHtml).catch(() => setHtml(''));
+    if (update?.file && !globalThis.__TEXT__?.[update.file]) fetch(update.file).then((r) => r.text()).then(setHtml).catch(() => setHtml(''));
   }, [update]);
-
-  // The update is a standalone HTML file; write it into a frame that grows to fit.
-  useEffect(() => {
-    if (!frame.current || !html) return;
-    const doc = frame.current.contentDocument;
-    doc.open(); doc.write(html); doc.close();
-    const fit = () => { if (frame.current && doc.body) frame.current.style.height = `${doc.documentElement.scrollHeight}px`; };
-    doc.querySelectorAll('img').forEach((img) => img.addEventListener('load', fit));
-    const ro = new ResizeObserver(fit);
-    if (doc.body) ro.observe(doc.body);
-    fit();
-    return () => ro.disconnect();
-  }, [html]);
 
   return (
     <Shell>
@@ -33,7 +23,7 @@ export default function UpdatePage() {
       {update ? (
         <>
           <PageHead title={update.title}>{update.date}</PageHead>
-          <iframe ref={frame} title={update.title} scrolling="no" style={{ width: '100%', border: 0, display: 'block', minHeight: 400 }} />
+          <div className="site-mail" dangerouslySetInnerHTML={{ __html: inner(html) }} />
         </>
       ) : (
         <PageHead title="Update not found">There is no update at this address.</PageHead>

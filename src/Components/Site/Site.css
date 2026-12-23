@@ -77,3 +77,7 @@
   .site-head h1 { font-size: 28px; }
   .site-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+/* Quarterly emails bring their own light styling. */
+.site-mail { overflow: hidden; border-radius: var(--radius); background: #f3f4f6; color: #111827; color-scheme: light; font-family: system-ui, sans-serif; }
+.site .site-mail a { color: #2563eb; text-decoration: underline; }
+.site-mail img { max-width: 100%; height: auto; }
