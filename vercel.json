@@ -17,6 +17,11 @@
       "source": "/research",
       "destination": "/chats",
       "permanent": true
+    },
+    {
+      "source": "/preview/:slug(are-quant-firms-unethical|be-audacious|artistic-monetization)",
+      "destination": "/chats/:slug",
+      "permanent": true
     }
   ],
   "headers": [

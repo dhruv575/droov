@@ -85,7 +85,7 @@ export const CORPUS = [
       title: item.title,
       content: item.description,
       href: item.href,
-      external: true
+      external: /^https?:\/\//.test(item.href)
     })
   ),
 

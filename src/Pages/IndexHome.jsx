@@ -130,7 +130,7 @@ export default function IndexHome() {
 
       <section className="home-card" data-solid>
         <h2>Writing</h2>
-        {writing.map((w) => <Go key={w.href} href={w.href.startsWith('/preview') ? `https://www.droov.info${w.href}` : w.href} className="home-row two"><b>{w.title}</b><span>{w.description}</span></Go>)}
+        {writing.map((w) => <Go key={w.href} href={w.href} className="home-row two"><b>{w.title}</b><span>{w.description}</span></Go>)}
         {updates.map((u) => <Go key={u.to} href={u.to} className="home-row two"><b>{u.title} update</b><span>What I was building and learning, {u.date}.</span></Go>)}
         <Link className="home-more" to="/chats">All writing</Link>
       </section>

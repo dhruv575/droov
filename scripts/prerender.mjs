@@ -62,28 +62,17 @@ async function write(route, meta, file) {
     .replace(/(<meta property="og:type" content=")[^"]*/, (_, a) => a + (meta.article ? 'article' : 'website'))
     .replace('</head>', () => `${head}</head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>${text ? `<script>window.__TEXT__=${json(globalThis.__TEXT__)}</script>` : ''}`);
+  // Essays share with their own cover instead of the site's picture and video.
+  const page = !meta.social ? html : html
+    .replace(/\s*<meta property="og:(?:video[^"]*|image:[^"]*)"[^>]*>/g, '')
+    .replace(/(<meta (?:name|property)="(?:og:image|twitter:image)" content=")[^"]*/g, (_, a) => a + SITE + meta.social);
   const target = path.join(out, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, html);
+  fs.writeFileSync(target, page);
 }
 
 for (const [route, meta] of Object.entries(PAGES)) await write(route, meta, route === '/' ? 'index.html' : `${route.slice(1)}/index.html`);
 await write('/404', MISSING, '404.html');
 
-// The essays are pages of their own. Give their heads the same care, from the site's own list.
-const essays = JSON.parse(fs.readFileSync('src/Data/writing.json', 'utf8')).filter((w) => w.href.startsWith('/'));
-for (const w of essays) {
-  const file = path.join(out, w.href, 'index.html');
-  const url = SITE + w.href;
-  const description = esc(clip(w.description));
-  let html = fs.readFileSync(file, 'utf8').replaceAll('https://droov.info/', `${SITE}/`);
-  const image = (/<meta[^>]*og:image"[^>]*>/.exec(html)?.[0].match(/content="([^"]+)"/) || [])[1];
-  html = html
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(w.title)} | Dhruv Gupta</title>`)
-    .replace(/<meta[^>]*(?:name|property)="(?:description|og:description)"[^>]*>\s*/g, '')
-    .replace('</head>', () => `<meta name="description" content="${description}" /><meta property="og:description" content="${description}" /><meta property="og:site_name" content="Dhruv Gupta" /><meta name="twitter:site" content="@droovg" /><meta name="twitter:creator" content="@droovg" /><link rel="canonical" href="${url}" />${robots('max-image-preview:large')}${ld([crumbs([['Writing', '/chats'], [w.title, w.href]]), article('BlogPosting', { title: w.title, description: w.description, url, image })])}</head>`);
-  fs.writeFileSync(file, html);
-}
-
 fs.rmSync(ssr, { recursive: true, force: true });
-console.log(`prerendered ${Object.keys(PAGES).length + 1} pages and ${essays.length} essays`);
+console.log(`prerendered ${Object.keys(PAGES).length + 1} pages`);

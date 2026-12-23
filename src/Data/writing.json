@@ -8,19 +8,34 @@
   {
     "title": "Are quant firms unethical?",
     "description": "What are quant firms, how do they make money, and is the way they make money moral?",
-    "href": "/preview/are-quant-firms-unethical",
-    "kind": "Essay"
+    "href": "/chats/are-quant-firms-unethical",
+    "kind": "Essay",
+    "file": "/content/essays/are-quant-firms-unethical.html",
+    "image": "/preview/are-quant-firms-unethical/assets/header.png?v=2",
+    "alt": "Are quant firms unethical?",
+    "width": 2000,
+    "height": 800
   },
   {
     "title": "Be Audacious",
     "description": "How I pivoted from Morgan Stanley and Jane Street by forcing my way into working at Kalshi, Polymarket, MTS, and a16z in the span of 8 months.",
-    "href": "/preview/be-audacious",
-    "kind": "Essay"
+    "href": "/chats/be-audacious",
+    "kind": "Essay",
+    "file": "/content/essays/be-audacious.html",
+    "image": "/preview/be-audacious/assets/header.jpg",
+    "alt": "Kalshi, Polymarket, MTS Live, and a16z",
+    "width": 2048,
+    "height": 819
   },
   {
     "title": "Democratize Making a Living from Creation",
     "description": "As AI makes producing art cheaper, creatives must shift their focus towards actually capturing value from their creations.",
-    "href": "/preview/artistic-monetization",
-    "kind": "Essay"
+    "href": "/chats/artistic-monetization",
+    "kind": "Essay",
+    "file": "/content/essays/artistic-monetization.html",
+    "image": "/preview/artistic-monetization/assets/header.jpg",
+    "alt": "Article cover",
+    "width": 1200,
+    "height": 480
   }
 ]

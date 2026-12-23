@@ -2,6 +2,7 @@ import chats from '../Data/chats.json';
 import research from '../Data/research.json';
 import updates from '../Data/updates.json';
 import demos from '../Data/demos.json';
+import writing from '../Data/writing.json';
 
 export const SITE = 'https://www.droov.info';
 const ME = 'Dhruv Gupta';
@@ -25,6 +26,7 @@ const add = (path, title, item, extra) => {
   PAGES[path] = { title: `${plain(title)} | ${ME}`, heading: plain(title), description: clip(plain(item.description)) || `${plain(title)}, by Dhruv Gupta.`, file: item.file, image: item.image, date: iso(item.date), ...extra };
 };
 updates.filter((u) => !/draft/i.test(u.description || '')).forEach((u) => add(`/updates/${slug(u.title)}`, `${u.title} update`, u, { article: true }));
+writing.filter((w) => w.file).forEach((w) => add(w.href, w.title, w, { article: true, social: w.image }));
 chats.forEach((c) => add(`/chats/${slug(c.chatTitle || c.title)}`, c.title, c, { article: true }));
 research.forEach((r) => add(`/research/${slug(r.chatTitle || r.title)}`, r.title, r, { article: true }));
 demos.forEach((d) => add(`/demos/${slug(d.name)}`, `${d.name} demo`, d));

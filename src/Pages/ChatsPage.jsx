@@ -43,7 +43,7 @@ export default function ChatsPage() {
       <section className="site-section">
         <h2>On X <a href="https://x.com/droovg" target="_blank" rel="noreferrer">@droovg →</a></h2>
         <div className="site-list">
-          {writingData.map((p) => <Row key={p.href} meta={p.kind} title={p.title} text={p.description} href={p.href} />)}
+          {writingData.map((p) => <Row key={p.href} meta={p.kind} title={p.title} text={p.description} {...(p.href.startsWith('/') ? { to: p.href } : { href: p.href })} />)}
         </div>
       </section>
 

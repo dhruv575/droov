@@ -55,7 +55,7 @@
 .site-back { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--muted); }
 .site-back:hover { color: var(--ink); }
 .site-meta { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
-.site-figure { width: 100%; border-radius: var(--radius); margin: 28px 0; display: block; }
+.site-figure { width: 100%; height: auto; border-radius: var(--radius); margin: 28px 0; display: block; }
 .site-main iframe { color-scheme: light; background: #fff; border-radius: var(--radius); }
 .site a.site-button, .site-button { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--bg); font: 500 14px Geist, Geist-fallback, sans-serif; cursor: pointer; }
 .site a.site-button.quiet, .site-button.quiet { border-color: var(--line-strong); background: var(--bg); color: var(--ink); }
@@ -81,3 +81,13 @@
 .site-mail { overflow: hidden; border-radius: var(--radius); background: #f3f4f6; color: #111827; color-scheme: light; font-family: system-ui, sans-serif; }
 .site .site-mail a { color: #2563eb; text-decoration: underline; }
 .site-mail img { max-width: 100%; height: auto; }
+/* Essays: pictures, looping videos and quoted posts */
+.site-prose figure { margin: 28px 0; }
+.site-prose figure img, .site-prose figure video { display: block; width: 100%; }
+.site-prose figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+.site-prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+.site-prose li { margin: 0.5em 0; }
+.site-prose { overflow-wrap: anywhere; }
+.site-prose .post { margin: 28px 0; padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.site-prose .post > a { font-size: 14px; }
+.site-prose .post p { margin: 14px 0; white-space: pre-line; }
