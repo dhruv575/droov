@@ -1,0 +1,8 @@
+[
+  { "name": "Cosign at a16z", "role": "Core engineer", "dates": "Sep 2026 to now", "href": "https://cosign.co/", "text": "A professional reputation network, built and launched by three of us. 50,000+ signups in its first three months." },
+  { "name": "Jane Street", "role": "Strategy and Product Intern", "dates": "May to Aug 2026", "text": "Built a system that spots spikes in financial metrics, traces them to a trading strategy and alerts the right people." },
+  { "name": "MTS", "role": "Head of Technology", "dates": "Apr to May 2026", "href": "https://www.mts.now/", "text": "Built the technology behind the livestreamed news show, and Drops, its one-off interactive briefings." },
+  { "name": "Polymarket", "role": "Growth engineering", "dates": "Nov 2025 to Apr 2026", "href": "https://news.polymarket.com/", "text": "Ran automation and design for newsletters that reach 1,000,000+ readers." },
+  { "name": "Morgan Stanley", "role": "Fixed Income Quant Intern", "dates": "Summer 2025", "text": "Modelled mortgage prepayment and default, loan by loan." },
+  { "name": "University of Pennsylvania", "role": "BSE, Artificial Intelligence", "dates": "Class of 2027" }
+]

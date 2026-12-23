@@ -1,0 +1,9 @@
+/* The canvas reads its two colours from here: color for stars, outline-color for lit ones. */
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; color: var(--ink); outline: 0 solid var(--link); }
+.sky-tip { position: fixed; z-index: 30; width: 260px; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 13px; line-height: 1.45; pointer-events: none; box-shadow: 0 12px 32px rgb(0 0 0 / 0.22); }
+.sky-tip b { display: block; font-size: 14px; font-weight: 500; }
+.sky-tip span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--soft); }
+.sky-tip em { display: block; margin-top: 4px; font-style: normal; color: var(--muted); }
+
+/* caret-color carries the page colour to the shader. */
+.sky.bear { caret-color: var(--bg); }

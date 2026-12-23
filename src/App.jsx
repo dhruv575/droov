@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import IndexHome from './Pages/IndexHome';
+import Sky from './Components/Sky/Sky';
+import Bear from './Components/Sky/Bear';
 
 // Everything but the homepage loads on demand, so the first page stays small.
 const ChatPage = lazy(() => import('./Pages/ChatPage'));
@@ -66,6 +68,8 @@ function AppContent() {
 function App() {
   return (
     <Router>
+      <Sky />
+      <Bear />
       <AppContent />
     </Router>
   );

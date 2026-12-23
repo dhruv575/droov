@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   return (
     <Shell>
       <PageHead title="Projects">
-        Prediction-market tools, AI products and interactive data stories. Every square on the homepage is here or on GitHub.
+        Prediction-market tools, AI products and interactive data stories. Every star on the homepage is here or on GitHub.
       </PageHead>
       <div className="site-list">
         {ordered.map((p) => (
